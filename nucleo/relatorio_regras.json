@@ -1,0 +1,4 @@
+{
+  "palavras_proibidas": ["sinergia", "disruptivo", "alavancar", "robusto", "end-to-end"],
+  "prefixos_codigo_interno": ["BG", "TIC", "DV", "SG", "ML", "LB", "MAN", "ADR", "D"]
+}

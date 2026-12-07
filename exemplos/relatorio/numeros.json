@@ -1,0 +1,228 @@
+{
+ "numeros": [
+  {
+   "id": "custo_pedidos",
+   "valor": 186000,
+   "formato": "moeda",
+   "unidade": "reais por ano",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:2"
+  },
+  {
+   "id": "custo_extras",
+   "valor": 64000,
+   "formato": "moeda",
+   "unidade": "reais por ano",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:3"
+  },
+  {
+   "id": "custo_planilhas",
+   "valor": 9600,
+   "formato": "moeda",
+   "unidade": "reais por ano",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:4"
+  },
+  {
+   "id": "custo_atrasos",
+   "valor": 27400,
+   "formato": "moeda",
+   "unidade": "reais por ano",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:5"
+  },
+  {
+   "id": "custo_total",
+   "valor": 287000,
+   "formato": "moeda",
+   "unidade": "reais por ano",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:6"
+  },
+  {
+   "id": "invest_dev",
+   "valor": 90000,
+   "formato": "moeda",
+   "unidade": "reais",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:7"
+  },
+  {
+   "id": "invest_impl",
+   "valor": 30000,
+   "formato": "moeda",
+   "unidade": "reais",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:8"
+  },
+  {
+   "id": "invest_trein",
+   "valor": 18000,
+   "formato": "moeda",
+   "unidade": "reais",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:9"
+  },
+  {
+   "id": "invest_lic",
+   "valor": 10000,
+   "formato": "moeda",
+   "unidade": "reais",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:10"
+  },
+  {
+   "id": "invest_total",
+   "valor": 148000,
+   "formato": "moeda",
+   "unidade": "reais",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:11"
+  },
+  {
+   "id": "economia_anual",
+   "valor": 200000,
+   "formato": "moeda",
+   "unidade": "reais por ano",
+   "marca": "estimativa",
+   "fonte": "fontes/medicoes.csv:12"
+  },
+  {
+   "id": "hip_pedidos",
+   "valor": 75,
+   "formato": "percentual",
+   "unidade": "percentual",
+   "marca": "estimativa",
+   "fonte": "fontes/medicoes.csv:13"
+  },
+  {
+   "id": "hip_extras",
+   "valor": 60,
+   "formato": "percentual",
+   "unidade": "percentual",
+   "marca": "estimativa",
+   "fonte": "fontes/medicoes.csv:14"
+  },
+  {
+   "id": "hip_atrasos",
+   "valor": 80,
+   "formato": "percentual",
+   "unidade": "percentual",
+   "marca": "estimativa",
+   "fonte": "fontes/medicoes.csv:15"
+  },
+  {
+   "id": "payback_a",
+   "valor": 8.9,
+   "formato": "decimal",
+   "unidade": "meses",
+   "marca": "estimativa",
+   "fonte": "fontes/medicoes.csv:16"
+  },
+  {
+   "id": "prazo_a",
+   "valor": 14,
+   "formato": "inteiro",
+   "unidade": "semanas",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:17"
+  },
+  {
+   "id": "prazo_primeira",
+   "valor": 6,
+   "formato": "inteiro",
+   "unidade": "semanas",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:18"
+  },
+  {
+   "id": "usuarios_a",
+   "valor": 25,
+   "formato": "inteiro",
+   "unidade": "usuários",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:19"
+  },
+  {
+   "id": "invest_b",
+   "valor": 96000,
+   "formato": "moeda",
+   "unidade": "reais",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:20"
+  },
+  {
+   "id": "economia_b",
+   "valor": 126000,
+   "formato": "moeda",
+   "unidade": "reais por ano",
+   "marca": "estimativa",
+   "fonte": "fontes/medicoes.csv:21"
+  },
+  {
+   "id": "payback_b",
+   "valor": 9.1,
+   "formato": "decimal",
+   "unidade": "meses",
+   "marca": "estimativa",
+   "fonte": "fontes/medicoes.csv:22"
+  },
+  {
+   "id": "prazo_b",
+   "valor": 9,
+   "formato": "inteiro",
+   "unidade": "semanas",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:23"
+  },
+  {
+   "id": "usuarios_b",
+   "valor": 10,
+   "formato": "inteiro",
+   "unidade": "usuários",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:24"
+  },
+  {
+   "id": "itens_total",
+   "valor": 4,
+   "formato": "inteiro",
+   "unidade": "itens",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:25"
+  },
+  {
+   "id": "cob_proprio",
+   "valor": 4,
+   "formato": "inteiro",
+   "unidade": "itens",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:26"
+  },
+  {
+   "id": "cob_alfa",
+   "valor": 2,
+   "formato": "inteiro",
+   "unidade": "itens",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:27"
+  },
+  {
+   "id": "cob_beta",
+   "valor": 1,
+   "formato": "inteiro",
+   "unidade": "itens",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:28"
+  },
+  {
+   "id": "cob_parcelas",
+   "valor": 1,
+   "formato": "inteiro",
+   "unidade": "itens",
+   "marca": "medido",
+   "fonte": "fontes/medicoes.csv:29"
+  }
+ ]
+}

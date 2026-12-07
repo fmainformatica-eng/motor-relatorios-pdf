@@ -58,7 +58,8 @@ def _ocupacao(raw, formato):
     return res
 
 
-def renderizar(html, pdf, formato, contexto="", titulo_doc="", png_dir=None):
+def renderizar(html, pdf, formato, contexto="", titulo_doc="", png_dir=None, carimbar=True, png_dpi=70):
+    """carimbar=False (folha deitada, cabecalho e folio no proprio HTML) copia o PDF do Edge sem o pos.py; png_dpi so afeta os PNG."""
     html, pdf = Path(html).resolve(), Path(pdf).resolve()
     pdf.parent.mkdir(parents=True, exist_ok=True)
     raw = pdf.with_suffix(".raw.pdf")
@@ -80,8 +81,12 @@ def renderizar(html, pdf, formato, contexto="", titulo_doc="", png_dir=None):
                 err = (r.stderr or b"").decode("utf-8", "replace").strip()[-300:]
                 raise RuntimeError(f"o Edge saiu com codigo {r.returncode} sem gerar {raw.name} ({html.name}): {err or 'sem mensagem'}") from None
         _esperar(raw)
-        ocup = _ocupacao(raw, formato)
-        pos.carimbar(raw, pdf, formato, contexto, titulo_doc)
+        if carimbar:
+            ocup = _ocupacao(raw, formato)
+            pos.carimbar(raw, pdf, formato, contexto, titulo_doc)
+        else:
+            ocup = []
+            shutil.copyfile(raw, pdf)
     finally:
         raw.unlink(missing_ok=True)
         shutil.rmtree(perfil, ignore_errors=True)
@@ -91,7 +96,7 @@ def renderizar(html, pdf, formato, contexto="", titulo_doc="", png_dir=None):
         Path(png_dir).mkdir(parents=True, exist_ok=True)
         for p in doc:
             f = Path(png_dir) / f"{pdf.stem}-p{p.number + 1:02d}.png"
-            p.get_pixmap(dpi=70).save(str(f))
+            p.get_pixmap(dpi=png_dpi).save(str(f))
             pngs.append(str(f))
     n = len(doc)
     doc.close()

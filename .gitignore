@@ -22,3 +22,6 @@ amostras/documento-D-*
 amostras/png/documento-A-*
 amostras/png/documento-C-*
 amostras/png/documento-D-*
+
+# saida do relatorio de oportunidade (regeneravel por nucleo/relatorio.py)
+saida/

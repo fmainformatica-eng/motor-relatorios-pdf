@@ -3,6 +3,8 @@
 
 Uso: python verificar.py <pdf> --formato a4|a5 [--tipo documento|folha|caderno]
                          [--max-folhas N] [--html <arquivo.html>]
+     python verificar.py <pdf> --tipo relatorio [--html <arquivo.html>] [--numeros numeros.json]
+                         [--regras regras.json] [--max-folhas N]   (relatorio A4 deitado: --formato nao se aplica)
 Saida: uma linha por checagem (OK / FALHA / AVISO) e, no fim, RESULTADO PASSA (exit 0)
 ou RESULTADO FALHA (exit 1). Exit 2 para erro de uso. Precisa de pymupdf (python sem -I).
 
@@ -15,6 +17,7 @@ import os
 import re
 import shutil
 import subprocess
+from html.parser import HTMLParser
 from pathlib import Path
 import sys
 
@@ -433,18 +436,361 @@ def checa_html(rel, html):
     rel.checa("celular", ruins, "sem rolagem lateral, SAI nem CORTA a %d px (%s)" % (LARGURA_CELULAR, saida[0] if saida else "?"))
 
 
+# ---------------------------------------------------------------- relatorio (A4 deitado)
+# Limiares do relatorio de oportunidade. Nao ha token para este tipo; cada valor abaixo vem da banca
+# do plano motor-relatorios e pode ser trocado por chave em `opcoes` de checagens_relatorio.
+
+REGRAS_RELATORIO = Path(__file__).resolve().parent / "relatorio_regras.json"
+REL_CORPO_MIN_PT = 8.5           # banca: texto de corpo nao desce de 8,5 pt
+REL_MIUDO_MIN_PT = 7.5           # banca: nenhum texto, nem legenda ou fonte, desce de 7,5 pt
+REL_CORPO_MIN_CHARS = 30         # linha com 30 caracteres ou mais e texto de corpo; abaixo disso e rotulo ou numero
+REL_MARGEM_MM = 10               # area util = folha menos 10 mm em cada lado (sem token para este tipo)
+REL_TOL_BORDA_MM = 1.0           # mesma tolerancia de 1 mm da checagem de margem
+REL_CAIXA_ALTA_MAX = 40          # banca: maiuscula so ate 40 caracteres seguidos
+REL_CARTAO_VAZIO_MAX = 0.15      # banca: cartao com mais de 15% da area util sem texto reprova
+REL_CARTAO_PADDING_MM = 3        # respiro interno do cartao, que nao conta como vazio
+REL_CARTAO_MIN_MM = 15           # retangulo menor que isto (em largura ou altura) e barra ou marca, nao cartao
+REL_CARTAO_MAX_PAGINA = 0.6      # retangulo com mais de 60% da folha e fundo, nao cartao
+REL_BORDA_RETA_PX = 3            # borda lateral ou superior de 3 px ou mais com raio e falha
+PX = {"px": 1.0, "pt": 96 / 72, "mm": 96 / 25.4, "em": 16.0, "rem": 16.0}
+RE_RAIO = re.compile(r"^border(?:-(?:top|bottom)-(?:left|right))?-radius$")
+RE_SELO = re.compile(r"\.selo(?![\w-])")
+
+
+def linhas_relatorio(pagina):
+    """Linhas de texto da pagina, inclusive o que passa da borda (sem o recorte da mediabox do pymupdf).
+
+    Cada linha: dict(bbox, text, size = menor corpo da linha, bloco, spans = [(bbox, size, text)])."""
+    flags = pymupdf.TEXTFLAGS_DICT & ~pymupdf.TEXT_MEDIABOX_CLIP
+    saida = []
+    for b in pagina.get_text("dict", flags=flags)["blocks"]:
+        if b["type"] != 0:
+            continue
+        for l in b["lines"]:
+            spans = [(tuple(s["bbox"]), s["size"], s["text"]) for s in l["spans"] if s["text"].strip()]
+            if spans:
+                saida.append({"bbox": tuple(l["bbox"]), "text": "".join(s[2] for s in spans), "size": min(s[1] for s in spans),
+                              "bloco": b["number"], "spans": spans})
+    return saida
+
+
+def ler_regras(caminho=None):
+    with open(caminho or REGRAS_RELATORIO, encoding="utf-8") as f:
+        return json.load(f)
+
+
+class VarreduraHtml(HTMLParser):
+    """Uma passada no HTML do relatorio: svg com <text>, data-soma, textos de data-n, classes cartao e CSS."""
+
+    VAZIOS = {"br", "img", "hr", "meta", "link", "input", "col", "area", "base", "source", "wbr", "path", "rect", "circle", "line", "polyline", "polygon", "ellipse", "use", "stop"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.svg = 0
+        self.texto_em_svg = 0
+        self.somas = []          # strings id_total:id1,id2
+        self.numeros = {}        # id -> lista de textos
+        self.cartoes = 0
+        self.css = []            # blocos <style>
+        self.estilos = []        # (tag, classes, style inline)
+        self._abertos = []       # [id, tag, profundidade, buffer]
+        self._em = None          # style ou script aberto
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("style", "script"):
+            self._em = tag
+            if tag == "style":
+                self.css.append("")
+        if tag == "svg":
+            self.svg += 1
+        elif tag == "text" and self.svg:
+            self.texto_em_svg += 1
+        classes = (a.get("class") or "").split()
+        if "cartao" in classes:
+            self.cartoes += 1
+        if a.get("data-soma"):
+            self.somas.append(a["data-soma"])
+        if a.get("style"):
+            self.estilos.append((tag, classes, a["style"]))
+        for ab in self._abertos:
+            if ab[1] == tag and tag not in self.VAZIOS:
+                ab[2] += 1
+        if a.get("data-n") and tag not in self.VAZIOS:
+            self._abertos.append([a["data-n"], tag, 1, []])
+
+    def handle_endtag(self, tag):
+        if tag in ("style", "script"):
+            self._em = None
+        if tag == "svg" and self.svg:
+            self.svg -= 1
+        for ab in list(self._abertos):
+            if ab[1] == tag:
+                ab[2] -= 1
+                if ab[2] == 0:
+                    self.numeros.setdefault(ab[0], []).append(re.sub(r"\s+", " ", "".join(ab[3])).strip())
+                    self._abertos.remove(ab)
+
+    def handle_data(self, data):
+        if self._em == "style":
+            self.css[-1] += data
+        elif self._em is None:
+            for ab in self._abertos:
+                ab[3].append(data)
+
+
+def _px(valor):
+    """Primeira dimensao de um valor CSS em px (0 se nao houver)."""
+    m = re.search(r"(\d*\.?\d+)\s*(px|pt|mm|rem|em)?", valor)
+    return float(m.group(1)) * PX.get(m.group(2) or "px", 1.0) if m else 0.0
+
+
+def _declaracoes(corpo):
+    for d in corpo.split(";"):
+        if ":" in d:
+            n, v = d.split(":", 1)
+            yield n.strip().lower(), v.strip().lower()
+
+
+def _borda_grossa_px(nome, valor):
+    """Maior espessura em px que a declaracao da a borda superior, esquerda ou direita (0 se nao der)."""
+    if nome in ("border", "border-top", "border-left", "border-right", "border-top-width", "border-left-width", "border-right-width"):
+        return _px(valor) if "none" not in valor.split()[:3] else 0.0
+    if nome == "border-width":
+        t = valor.split()
+        idx = {1: [0], 2: [0, 1], 3: [0, 1], 4: [0, 1, 3]}.get(len(t), [])
+        return max([_px(t[i]) for i in idx] or [0.0])
+    return 0.0
+
+
+def _problemas_css(seletores, corpo):
+    """Problemas de canto reto de uma regra: seletores em texto, corpo com as declaracoes."""
+    raio, grossa = False, 0.0
+    for n, v in _declaracoes(corpo):
+        if RE_RAIO.match(n) and any(float(x) > 0 for x in re.findall(r"\d*\.?\d+", v)):
+            raio = True
+        grossa = max(grossa, _borda_grossa_px(n, v))
+    ruins = []
+    if raio:
+        fora = [s.strip() for s in seletores.split(",") if s.strip() and not RE_SELO.search(re.split(r"[\s>+~]+", s.strip())[-1])]
+        if fora:
+            ruins.append("border-radius fora de .selo em '%s'" % ", ".join(fora)[:50])
+        if grossa >= REL_BORDA_RETA_PX:
+            ruins.append("borda de %.0f px com raio em '%s'" % (grossa, seletores.strip()[:40]))
+    return ruins
+
+
+def checa_canto_reto(rel, varredura):
+    ruins = []
+    for css in varredura.css:
+        css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+        for seletores, corpo in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
+            ruins += _problemas_css(seletores, corpo)
+    for tag, classes, estilo in varredura.estilos:
+        sel = "<%s%s>" % (tag, "." + ".".join(classes) if classes else "")
+        ruins += _problemas_css(".selo" if "selo" in classes else sel, estilo)
+    rel.checa("canto_reto", ruins, "sem border-radius fora de .selo e sem borda de %d px ou mais com raio" % REL_BORDA_RETA_PX)
+
+
+def checa_numero_diverge(rel, varredura):
+    ruins = ["data-n=%s com %d textos: %s" % (i, len(set(t)), " | ".join(sorted(set(t)))[:50])
+             for i, t in varredura.numeros.items() if len(set(t)) > 1]
+    total = sum(len(t) for t in varredura.numeros.values())
+    rel.checa("numero_diverge", ruins, "%d numero(s) em %d aparicao(oes), cada um com um texto so" % (len(varredura.numeros), total))
+
+
+def checa_soma(rel, varredura, html_path, opcoes):
+    if not varredura.somas:
+        rel.ok("soma_nao_fecha", "nenhuma soma declarada (data-soma)")
+        return
+    cand = opcoes.get("numeros") or (Path(html_path).parent / "numeros.json")
+    if not Path(cand).exists():
+        rel.falha("soma_nao_fecha", "ha data-soma e o numeros.json nao foi achado (%s)" % Path(cand).name)
+        return
+    import numeros
+    try:
+        n = numeros.carregar(cand, opcoes.get("base_dir"), validar_fontes=False)
+    except numeros.NumerosErro as e:
+        rel.falha("soma_nao_fecha", "numeros.json invalido: %s" % "; ".join(e.erros[:2]))
+        return
+    ruins = []
+    for decl in varredura.somas:
+        total, _, parcelas = decl.partition(":")
+        ids = [x.strip() for x in parcelas.split(",") if x.strip()]
+        faltam = [i for i in [total.strip()] + ids if i not in n]
+        if not total.strip() or not ids:
+            ruins.append("data-soma '%s' fora do formato id_total:id1,id2" % decl[:30])
+        elif faltam:
+            ruins.append("data-soma '%s' cita id que nao existe: %s" % (decl[:30], ", ".join(faltam)))
+        elif not all(isinstance(n[i].valor, (int, float)) for i in [total.strip()] + ids):
+            ruins.append("data-soma '%s' com valor nao numerico" % decl[:30])
+        else:
+            soma = sum(n[i].valor for i in ids)
+            if abs(soma - n[total.strip()].valor) > 1e-9 * max(1.0, abs(soma)):
+                ruins.append("%s: soma das parcelas %g, total %g" % (total.strip(), soma, n[total.strip()].valor))
+    rel.checa("soma_nao_fecha", ruins, "%d soma(s) conferida(s) contra o numeros.json" % len(varredura.somas))
+
+
+def _retangulos_cartao(pagina, com_borda):
+    """Retangulos de cartao do PDF: so linhas retas, preenchidos (ou com borda, se o HTML declara .cartao)."""
+    area_pg = pagina.rect.width * pagina.rect.height
+    minimo = REL_CARTAO_MIN_MM * MM
+    vistos, saida = set(), []
+    for d in pagina.get_drawings():
+        r = d["rect"]
+        fill, borda = d.get("fill"), d.get("color")
+        if not d["items"] or any(it[0] not in ("re", "l", "qu") for it in d["items"]) or len(d["items"]) > 5:
+            continue
+        visivel = (fill and min(fill) < 0.98) or borda if com_borda else (fill and (min(fill) < 0.98 or borda))
+        if not visivel or r.width < minimo or r.height < minimo or r.width * r.height > area_pg * REL_CARTAO_MAX_PAGINA:
+            continue
+        chave = tuple(round(v / 1.5) for v in (r.x0, r.y0, r.x1, r.y1))
+        if chave not in vistos:
+            vistos.add(chave)
+            saida.append(r)
+    return saida
+
+
+def checa_cartao_vazio(rel, doc, com_borda, limite, pad_pt):
+    ruins, n = [], 0
+    for i, p in enumerate(doc, 1):
+        linhas = linhas_relatorio(p)
+        for r in _retangulos_cartao(p, com_borda):
+            n += 1
+            interno = pymupdf.Rect(r.x0 + pad_pt, r.y0 + pad_pt, r.x1 - pad_pt, r.y1 - pad_pt)
+            if interno.is_empty:
+                continue
+            dentro = [pymupdf.Rect(l["bbox"]) for l in linhas if r.contains(pymupdf.Point((l["bbox"][0] + l["bbox"][2]) / 2, (l["bbox"][1] + l["bbox"][3]) / 2))]
+            ocupado = 0.0
+            if dentro:
+                caixa = dentro[0]
+                for b in dentro[1:]:
+                    caixa |= b
+                caixa &= interno
+                ocupado = 0.0 if caixa.is_empty else caixa.width * caixa.height
+            vazio = 1 - ocupado / (interno.width * interno.height)
+            if vazio > limite:
+                ruins.append("p%d cartao %.0fx%.0f mm com %.0f%% sem texto" % (i, r.width / MM, r.height / MM, 100 * vazio))
+    rel.checa("cartao_vazio", ruins, "%d cartao(oes) com no maximo %g%% da area interna sem texto" % (n, 100 * limite))
+
+
+def checa_estouro(rel, doc, margem_mm):
+    tol, ruins = REL_TOL_BORDA_MM * MM, []
+    for i, p in enumerate(doc, 1):
+        r, m = p.rect, margem_mm * MM
+        for l in linhas_relatorio(p):
+            for (x0, y0, x1, y1), _, t in l["spans"]:
+                if x0 < r.x0 - 0.5 or y0 < r.y0 - 0.5 or x1 > r.x1 + 0.5 or y1 > r.y1 + 0.5:
+                    ruins.append("p%d cortado pela borda da folha '%s'" % (i, t[:15]))
+                elif x0 < r.x0 + m - tol or y0 < r.y0 + m - tol or x1 > r.x1 - m + tol or y1 > r.y1 - m + tol:
+                    ruins.append("p%d fora da area util '%s'" % (i, t[:15]))
+    rel.checa("estouro", ruins, "todo texto dentro da area util (folha menos %g mm, tolerancia %g mm)" % (margem_mm, REL_TOL_BORDA_MM))
+
+
+def checa_codigo_interno(rel, texto, prefixos):
+    padroes = [
+        ("codigo", r"(?<![\w-])(?:%s)-\d+(?:-\d+)*(?!\w)" % "|".join(re.escape(x) for x in prefixos)),
+        ("caminho", r"(?<![A-Za-z])[A-Za-z]:[\\/]"),
+        ("hash", r"(?<!\w)(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}(?!\w)"),
+    ]
+    achados = []
+    for nome, pad in padroes:
+        for m in re.finditer(pad, texto):
+            achados.append("%s '%s'" % (nome, m.group(0)[:20]))
+    rel.checa("codigo_interno", achados, "nenhum codigo interno, caminho ou hash no texto")
+
+
+def checa_palavra_proibida(rel, texto, palavras):
+    achados = []
+    for w in palavras:
+        pad = r"(?<!\w)" + r"\s+".join(re.escape(x) for x in w.split()) + r"\w*"
+        n = len(re.findall(pad, texto, flags=re.I))
+        if n:
+            achados.append("'%s' x%d" % (w, n))
+    rel.checa("palavra_proibida", achados, "nenhuma das %d palavras da lista" % len(palavras))
+
+
+def checagens_relatorio(pdf_path, html_path=None, opcoes=None, rel=None):
+    """Checagens do relatorio de oportunidade (A4 deitado). Devolve o Relatorio (linhas, falhou).
+
+    opcoes (todas opcionais): margem_mm, corpo_min_pt, miudo_min_pt, corpo_min_chars, caixa_alta_max,
+    cartao_vazio_max, cartao_padding_mm, regras (json de palavras e prefixos), numeros (numeros.json
+    da checagem de soma), base_dir. As de HTML (soma, numero_diverge, canto_reto, texto_em_svg) so
+    rodam com html_path."""
+    o = opcoes or {}
+    rel = rel or Relatorio()
+    regras = ler_regras(o.get("regras"))
+    doc = pymupdf.open(str(pdf_path))
+    corpo_min = o.get("corpo_min_pt", REL_CORPO_MIN_PT)
+    miudo_min = o.get("miudo_min_pt", REL_MIUDO_MIN_PT)
+    chars = o.get("corpo_min_chars", REL_CORPO_MIN_CHARS)
+    ruins_corpo, ruins_miudo, caixa_alta = [], [], []
+    for i, p in enumerate(doc, 1):
+        blocos = {}
+        for l in linhas_relatorio(p):
+            if len(l["text"].strip()) >= chars and l["size"] < corpo_min - TOL_LETRA_PT:
+                ruins_corpo.append("p%d %.1f pt '%s'" % (i, l["size"], l["text"][:18]))
+            for _, tam, t in l["spans"]:
+                if tam < miudo_min - TOL_LETRA_PT:
+                    ruins_miudo.append("p%d %.1f pt '%s'" % (i, tam, t[:15]))
+            blocos.setdefault(l["bloco"], []).append(l["text"].strip())
+        for b in blocos.values():
+            t = " ".join(b)
+            if len(t) > o.get("caixa_alta_max", REL_CAIXA_ALTA_MAX) and t.isupper():
+                caixa_alta.append("p%d '%s'" % (i, t[:22]))
+    checa_travessao(rel, doc)
+    rel.checa("fonte_corpo", ruins_corpo, "texto de corpo (linha de %d caracteres ou mais) a %g pt ou mais" % (chars, corpo_min))
+    rel.checa("fonte_miudo", ruins_miudo, "nenhum texto abaixo de %g pt" % miudo_min)
+    checa_estouro(rel, doc, o.get("margem_mm", REL_MARGEM_MM))
+    html = None
+    if html_path:
+        try:
+            html = Path(html_path).read_text(encoding="utf-8", errors="replace")
+        except OSError as e:
+            rel.falha("html", "nao abre %s (%s)" % (Path(html_path).name, e.strerror))
+    varredura = VarreduraHtml()
+    if html is not None:
+        varredura.feed(html)
+    checa_cartao_vazio(rel, doc, varredura.cartoes > 0, o.get("cartao_vazio_max", REL_CARTAO_VAZIO_MAX),
+                       o.get("cartao_padding_mm", REL_CARTAO_PADDING_MM) * MM)
+    texto = re.sub(r"\s+", " ", " ".join(p.get_text() for p in doc))
+    checa_palavra_proibida(rel, texto, regras["palavras_proibidas"])
+    checa_codigo_interno(rel, texto, regras["prefixos_codigo_interno"])
+    if html is not None:
+        checa_soma(rel, varredura, html_path, o)
+        checa_numero_diverge(rel, varredura)
+        checa_canto_reto(rel, varredura)
+        rel.checa("texto_em_svg", ["%d elemento(s) <text> dentro de <svg>" % varredura.texto_em_svg] if varredura.texto_em_svg else [],
+                  "nenhum <text> dentro de <svg>")
+    elif not html_path:
+        rel.aviso("html", "soma_nao_fecha, numero_diverge, canto_reto e texto_em_svg nao checados (sem --html)")
+    rel.checa("caixa_alta", caixa_alta, "nenhum texto em maiuscula com mais de %d caracteres" % o.get("caixa_alta_max", REL_CAIXA_ALTA_MAX))
+    return rel
+
+
 # ---------------------------------------------------------------- principal
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Verificador unico de PDF Eleva Lumina")
     ap.add_argument("pdf")
-    ap.add_argument("--formato", required=True, choices=["a4", "a5"])
-    ap.add_argument("--tipo", default="documento", choices=["documento", "folha", "caderno"])
+    ap.add_argument("--formato", choices=["a4", "a5"], help="obrigatorio, menos em --tipo relatorio")
+    ap.add_argument("--tipo", default="documento", choices=["documento", "folha", "caderno", "relatorio"])
     ap.add_argument("--max-folhas", type=int)
     ap.add_argument("--html")
+    ap.add_argument("--numeros", help="so --tipo relatorio: numeros.json da checagem de soma")
+    ap.add_argument("--regras", help="so --tipo relatorio: json de palavras proibidas (padrao nucleo/relatorio_regras.json)")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if a.tipo == "relatorio":
+        rel = checagens_relatorio(a.pdf, a.html, {"numeros": a.numeros, "regras": a.regras})
+        if a.max_folhas is not None:
+            checa_max_folhas(rel, pymupdf.open(a.pdf), a.max_folhas)
+        print("\n".join(rel.linhas))
+        print("RESULTADO FALHA" if rel.falhou else "RESULTADO PASSA")
+        return 1 if rel.falhou else 0
+    if not a.formato:
+        ap.error("--formato e obrigatorio (menos em --tipo relatorio)")
     base, fmt = carregar_tokens(a.formato)
     doc = pymupdf.open(a.pdf)
     rel = Relatorio()

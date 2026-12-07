@@ -1,0 +1,139 @@
+{
+  "empresa": "Empresa Exemplo",
+  "folhas": [
+    {
+      "id": "resumo",
+      "titulo": "Vale investir: a Oferta A devolve o investimento em {{n:payback_a}} meses",
+      "apoio": "Três respostas para a diretoria decidir até 29/01/2027, data em que a proposta deixa de valer.",
+      "dados": {
+        "colunas": [
+          {"pergunta": "Vale investir?", "numero": "{{n:payback_a}}", "legenda": "meses para o investimento se pagar",
+           "texto": "A economia estimada é de {{n:economia_anual}} por ano, vinda da redução dos custos de hoje."},
+          {"pergunta": "Quanto custa?", "numero": "{{n:invest_total}}", "legenda": "pagos uma vez, em {{n:itens_total}} itens",
+           "soma": {"total": "invest_total", "parcelas": ["invest_dev", "invest_impl", "invest_trein", "invest_lic"],
+                    "texto": "{{n:invest_dev}} de desenvolvimento, {{n:invest_impl}} de implantação, {{n:invest_trein}} de treinamento e {{n:invest_lic}} de licenças de uso. A soma fecha em {{n:invest_total}}."}},
+          {"pergunta": "Em quanto tempo?", "numero": "{{n:prazo_a}}", "legenda": "semanas até todas as áreas usarem",
+           "texto": "A primeira entrega sai em {{n:prazo_primeira}} semanas. Implantação é colocar o sistema para funcionar na rotina da empresa."}
+        ],
+        "recomendacao": "Aprovar a Oferta A até 29/01/2027, pagar com recurso próprio (o dinheiro do caixa) e pedir o crédito Alfa para aliviar o caixa nos meses da implantação."
+      },
+      "fonte": "Fonte: apontamentos da expedição e propostas dos fornecedores. Exemplo com dados fictícios."
+    },
+    {
+      "id": "custo-atual",
+      "titulo": "Os custos de hoje somam {{n:custo_total}} por ano, quase o dobro do investimento de {{n:invest_total}}",
+      "apoio": "O investimento é pago uma vez; os custos de hoje se repetem todo ano e vêm de quatro pontos da expedição.",
+      "dados": {
+        "itens": [
+          {"rotulo": "Pedidos errados", "n": "custo_pedidos"},
+          {"rotulo": "Horas extras", "n": "custo_extras"},
+          {"rotulo": "Multas por atraso", "n": "custo_atrasos"},
+          {"rotulo": "Planilhas e ferramentas", "n": "custo_planilhas"}
+        ],
+        "heroi": {"rotulo": "Investimento na Oferta A", "n": "invest_total"},
+        "marcas": [
+          {"valor": 1000, "rotulo": "R$ 1 mil"},
+          {"valor": 10000, "rotulo": "R$ 10 mil"},
+          {"valor": 100000, "rotulo": "R$ 100 mil"},
+          {"valor": 1000000, "rotulo": "R$ 1 mi"}
+        ]
+      },
+      "soma": {"total": "custo_total", "parcelas": ["custo_pedidos", "custo_extras", "custo_atrasos", "custo_planilhas"],
+               "texto": "Soma dos quatro custos de hoje: {{n:custo_total}} por ano."},
+      "nota": "Escala logarítmica: cada marca do eixo vale dez vezes a anterior, o que deixa valores muito diferentes no mesmo desenho. A economia estimada de {{n:economia_anual}} por ano supõe evitar {{n:hip_pedidos}} dos pedidos errados, {{n:hip_extras}} das horas extras e {{n:hip_atrasos}} das multas por atraso; o piloto mede cada uma.",
+      "fonte": "Fonte: apontamentos e folha da expedição e notas de crédito, 12 meses até 11/2026."
+    },
+    {
+      "id": "prazos",
+      "titulo": "A proposta vale até 29/01/2027 e a implantação, de {{n:prazo_a}} semanas, termina em junho de 2027",
+      "apoio": "O crédito Alfa aceita pedidos até 26/02/2027; o apoio Beta abre em 15/03/2027, depois do início da implantação.",
+      "dados": {
+        "inicio": "2026-11-01",
+        "fim": "2027-07-01",
+        "hoje": "2026-12-07",
+        "hoje_rotulo": "hoje, 07/12/2026",
+        "linhas": [
+          {"rotulo": "Programa Gama", "marcos": [{"data": "2026-11-13", "texto": "encerrou em 13/11/2026", "estado": "encerrado"}]},
+          {"rotulo": "Crédito Alfa", "faixa": {"de": "2026-11-16", "ate": "2027-02-26", "texto": "pedidos até 26/02/2027", "estado": "aberto"}},
+          {"rotulo": "Proposta da Oferta A", "faixa": {"de": "2026-11-20", "ate": "2027-01-29", "texto": "válida até 29/01/2027", "estado": "aberto"}},
+          {"rotulo": "Apoio Beta", "marcos": [{"data": "2027-03-15", "texto": "abre em 15/03/2027", "estado": "previsto"}]},
+          {"rotulo": "Implantação da Oferta A", "faixa": {"de": "2027-03-01", "ate": "2027-06-07", "texto": "pronta até 07/06/2027", "estado": "previsto"}}
+        ]
+      },
+      "nota": "A implantação começa em 01/03/2027, depois da resposta do crédito Alfa, e dura {{n:prazo_a}} semanas. As datas de programas e propostas são as publicadas em cada fonte.",
+      "fonte": "Fonte: propostas dos fornecedores Alfa e Beta e regulamentos dos programas, lidos em 05/12/2026."
+    },
+    {
+      "id": "ofertas",
+      "titulo": "A Oferta A devolve {{n:economia_anual}} por ano contra {{n:economia_b}} da B, por um investimento maior",
+      "apoio": "As duas atendem a expedição; a A inclui {{n:usuarios_a}} usuários e a B, {{n:usuarios_b}}.",
+      "dados": {
+        "cartoes": [
+          {
+            "titulo": "Oferta A: sistema sob medida",
+            "selo": "recomendada",
+            "numeros": [
+              {"valor": "{{n:invest_total}}", "rotulo": "investimento, pago uma vez"},
+              {"valor": "{{n:prazo_a}}", "sufixo": "semanas", "rotulo": "até todas as áreas usarem"}
+            ],
+            "itens": [
+              {"rotulo": "Para quem", "texto": "empresas que querem o sistema no jeito da própria expedição"},
+              {"rotulo": "O que entrega", "texto": "pedidos, conferência e entregas em um só lugar, para {{n:usuarios_a}} usuários"},
+              {"rotulo": "Retorno", "texto": "economia estimada de {{n:economia_anual}} por ano; se paga em {{n:payback_a}} meses"},
+              {"rotulo": "Como começa", "texto": "primeira entrega em {{n:prazo_primeira}} semanas, com os dados das planilhas"}
+            ],
+            "condicao": "A proposta vale até 29/01/2027 e inclui as licenças (direito de uso) do primeiro ano."
+          },
+          {
+            "titulo": "Oferta B: pacote pronto adaptado",
+            "numeros": [
+              {"valor": "{{n:invest_b}}", "rotulo": "investimento, pago uma vez"},
+              {"valor": "{{n:prazo_b}}", "sufixo": "semanas", "rotulo": "até todas as áreas usarem"}
+            ],
+            "itens": [
+              {"rotulo": "Para quem", "texto": "empresas com rotina parecida com a do pacote, sem mudar o jeito de trabalhar"},
+              {"rotulo": "O que entrega", "texto": "pedidos, conferência e entregas em um pacote fechado, para {{n:usuarios_b}} usuários"},
+              {"rotulo": "Retorno", "texto": "economia estimada de {{n:economia_b}} por ano; se paga em {{n:payback_b}} meses"},
+              {"rotulo": "Ajustes", "texto": "mudanças além do pacote são cobradas à parte, por hora de trabalho"}
+            ],
+            "condicao": "A proposta vale até 15/01/2027 e inclui as licenças (direito de uso) do primeiro ano."
+          }
+        ]
+      },
+      "fonte": "Fonte: propostas dos fornecedores Alfa e Beta, de 20/11/2026 e 25/11/2026."
+    },
+    {
+      "id": "portas",
+      "titulo": "O recurso próprio cobre {{n:cob_proprio}} dos {{n:itens_total}} itens; o crédito Alfa cobre {{n:cob_alfa}} por inteiro",
+      "apoio": "Recurso próprio é o dinheiro do caixa da empresa. A matriz mostra o que cada fonte de dinheiro cobre do investimento da Oferta A.",
+      "dados": {
+        "portas": ["Recurso próprio", "Crédito Alfa", "Apoio Beta", "Parcelas do fornecedor"],
+        "legenda": ["cobre por inteiro", "cobre em parte", "não cobre"],
+        "itens": [
+          {"rotulo": "Desenvolvimento do sistema", "marcas": ["cheia", "cheia", "meia", "cheia"]},
+          {"rotulo": "Implantação e passagem dos dados", "marcas": ["cheia", "cheia", "meia", "vazia"]},
+          {"rotulo": "Treinamento da equipe", "marcas": ["cheia", "meia", "cheia", "vazia"]},
+          {"rotulo": "Licenças de uso do primeiro ano", "marcas": ["cheia", "vazia", "vazia", "meia"]}
+        ],
+        "total_rotulo": "itens cobertos por inteiro",
+        "totais": [{"valor": "{{n:cob_proprio}}"}, {"valor": "{{n:cob_alfa}}"}, {"valor": "{{n:cob_beta}}"}, {"valor": "{{n:cob_parcelas}}"}]
+      },
+      "nota": "O apoio Beta ainda não abriu; a cobertura mostrada vem do regulamento publicado.",
+      "fonte": "Fonte: regulamentos do crédito Alfa e do apoio Beta e proposta do fornecedor Alfa, lidos em 05/12/2026."
+    },
+    {
+      "id": "proximos-passos",
+      "titulo": "Quatro passos levam da decisão ao sistema em uso em junho de 2027",
+      "apoio": "Cada passo tem data e responsável; o primeiro acontece ainda em dezembro de 2026.",
+      "dados": {
+        "passos": [
+          {"quando": "até 18/12/2026", "acao": "Escolher entre as Ofertas A e B", "detalhe": "Reunião da diretoria com este relatório e as duas propostas.", "quem": "a diretoria"},
+          {"quando": "até 29/01/2027", "acao": "Aprovar a proposta e pedir o crédito Alfa", "detalhe": "A proposta do fornecedor deixa de valer depois desta data.", "quem": "a diretoria"},
+          {"quando": "01/03/2027", "acao": "Começar a implantação", "detalhe": "A primeira entrega sai em {{n:prazo_primeira}} semanas; todas as áreas usam o sistema em {{n:prazo_a}} semanas.", "quem": "a área de expedição e o fornecedor"},
+          {"quando": "07/06/2027", "acao": "Conferir a economia", "detalhe": "Comparar os custos de hoje com os do sistema em uso e com a economia estimada de {{n:economia_anual}} por ano.", "quem": "a diretoria"}
+        ]
+      },
+      "fonte": "Fonte: cronogramas das propostas dos fornecedores Alfa e Beta."
+    }
+  ]
+}

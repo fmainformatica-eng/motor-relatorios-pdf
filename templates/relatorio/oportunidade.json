@@ -1,0 +1,16 @@
+{
+  "tipo": "relatorio",
+  "slug": "oportunidade",
+  "titulo_doc": "Relatório de oportunidade",
+  "pagina": {"largura_mm": 297, "altura_mm": 210, "margem_mm": {"topo": 12, "lados": 16, "pe": 11}},
+  "tipografia": {"_nota": "tamanhos em pt; abaixo de corpo_min_pt nenhuma linha de texto corrido, abaixo de miudo_min_pt nenhum texto", "corpo_min_pt": 8.5, "miudo_min_pt": 7.5, "titulo_pt": 21.5, "apoio_pt": 11.4, "nota_pt": 10.5},
+  "limites": {"_nota": "caracteres visiveis (sem as marcas de numero)", "titulo_max": 110, "apoio_max": 200, "nota_max": 420, "fonte_max": 160, "folhas_min": 5, "folhas_max": 6},
+  "folhas": [
+    {"id": "resumo", "peca": "resumo", "itens": {"min": 3, "max": 3}, "exige": ["recomendacao"]},
+    {"id": "custo-atual", "peca": "corrida_log", "zoom": 1.8, "itens": {"min": 3, "max": 6}, "exige": ["soma", "nota"]},
+    {"id": "prazos", "peca": "mapa_prazos", "zoom": 1.7, "itens": {"min": 3, "max": 7}, "exige": ["nota"]},
+    {"id": "ofertas", "peca": "cartao_oferta", "zoom": 1.3, "itens": {"min": 1, "max": 2}},
+    {"id": "portas", "peca": "matriz_portas", "zoom": 1.7, "itens": {"min": 3, "max": 6}, "exige": ["nota"]},
+    {"id": "proximos-passos", "peca": "passos", "itens": {"min": 3, "max": 5}}
+  ]
+}

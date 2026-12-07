@@ -1,0 +1,29 @@
+chave;descricao;valor;unidade;natureza;origem
+custo_pedidos;Perda anual com pedidos errados;186000;reais por ano;medido;apontamentos da expedição, 12 meses até 11/2026 (dado fictício)
+custo_extras;Horas extras da expedição;64000;reais por ano;medido;folha da expedição, 12 meses até 11/2026 (dado fictício)
+custo_planilhas;Planilhas e ferramentas de apoio;9600;reais por ano;medido;faturas pagas em 2026 (dado fictício)
+custo_atrasos;Multas e descontos por atraso de entrega;27400;reais por ano;medido;notas de crédito emitidas, 12 meses até 11/2026 (dado fictício)
+custo_total;Soma dos quatro custos de hoje;287000;reais por ano;medido;soma das linhas 2 a 5
+invest_dev;Desenvolvimento do sistema (Oferta A);90000;reais;medido;proposta do fornecedor Alfa de 20/11/2026 (dado fictício)
+invest_impl;Implantação e passagem dos dados das planilhas (Oferta A);30000;reais;medido;proposta do fornecedor Alfa de 20/11/2026 (dado fictício)
+invest_trein;Treinamento da equipe (Oferta A);18000;reais;medido;proposta do fornecedor Alfa de 20/11/2026 (dado fictício)
+invest_lic;Licenças de uso do primeiro ano (Oferta A);10000;reais;medido;proposta do fornecedor Alfa de 20/11/2026 (dado fictício)
+invest_total;Investimento total da Oferta A;148000;reais;medido;soma das linhas 7 a 10
+economia_anual;Economia por ano com a Oferta A;200000;reais por ano;estimativa;hipóteses das linhas 13 a 15 aplicadas às linhas 2, 3 e 5, arredondada
+hip_pedidos;Parte dos pedidos errados evitada;75;percentual;estimativa;hipótese de trabalho, a medir no piloto
+hip_extras;Parte das horas extras evitada;60;percentual;estimativa;hipótese de trabalho, a medir no piloto
+hip_atrasos;Parte das multas por atraso evitada;80;percentual;estimativa;hipótese de trabalho, a medir no piloto
+payback_a;Meses para o investimento da Oferta A se pagar;8.9;meses;estimativa;linha 11 dividida pela linha 12, vezes 12
+prazo_a;Prazo até todas as áreas usarem (Oferta A);14;semanas;medido;cronograma da proposta do fornecedor Alfa (dado fictício)
+prazo_primeira;Prazo da primeira entrega (Oferta A);6;semanas;medido;cronograma da proposta do fornecedor Alfa (dado fictício)
+usuarios_a;Usuários incluídos (Oferta A);25;usuários;medido;proposta do fornecedor Alfa (dado fictício)
+invest_b;Investimento total da Oferta B;96000;reais;medido;proposta do fornecedor Beta de 25/11/2026 (dado fictício)
+economia_b;Economia por ano com a Oferta B;126000;reais por ano;estimativa;mesmas hipóteses das linhas 13 a 15, com menos ajustes ao jeito da empresa
+payback_b;Meses para o investimento da Oferta B se pagar;9.1;meses;estimativa;linha 20 dividida pela linha 21, vezes 12
+prazo_b;Prazo até todas as áreas usarem (Oferta B);9;semanas;medido;cronograma da proposta do fornecedor Beta (dado fictício)
+usuarios_b;Usuários incluídos (Oferta B);10;usuários;medido;proposta do fornecedor Beta (dado fictício)
+itens_total;Itens do investimento a cobrir;4;itens;medido;contagem das linhas 7 a 10
+cob_proprio;Itens cobertos por inteiro pelo recurso próprio;4;itens;medido;regras da fonte, lidas em 05/12/2026 (dado fictício)
+cob_alfa;Itens cobertos por inteiro pelo crédito Alfa;2;itens;medido;regulamento do crédito Alfa, lido em 05/12/2026 (dado fictício)
+cob_beta;Itens cobertos por inteiro pelo apoio Beta;1;itens;medido;regulamento do apoio Beta, lido em 05/12/2026 (dado fictício)
+cob_parcelas;Itens cobertos por inteiro pelas parcelas do fornecedor;1;itens;medido;proposta do fornecedor Alfa (dado fictício)
