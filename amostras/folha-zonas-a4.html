@@ -1,0 +1,60 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exemplo: cada coisa mora em uma zona, e a borda diz de quem ela é.</title><style>
+@font-face{font-family:'Open Sans';font-weight:400;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Regular.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:600;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-SemiBold.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:700;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Bold.ttf') format('truetype');}
+@page{size:210mm 297mm;margin:13mm 20mm 11mm 20mm;}
+:root{--c-titulo:#153d63;--c-texto:#000000;--c-texto-pequeno:#4d4d4d;--c-destaque:#156082;--c-fundo:#f2f2f2;--c-fundo-cartao:#e8eef3;--c-fio:#d9d9d9;--c-sobre-escuro-texto:#dfe6f1;--c-sobre-escuro-rotulo:#9fcde0;--c-branco:#ffffff;--pt-manchete:21.5pt;--ent-manchete:1.18;--pt-corpo:10.5pt;--ent-corpo:1.5;--pt-cartao-titulo:9pt;--ent-cartao-titulo:1.28;--pt-fecho:11.4pt;--ent-fecho:1.34;--pt-numero-grande:27pt;--ent-numero-grande:1;--pt-legenda:8.3pt;--ent-legenda:1.32;--pt-rotulo-desenho:8.4pt;--pt-cabecalho:7.5pt;--pt-rodape-fonte:7.7pt;--ent-rodape-fonte:1.38;--pt-folio:8.6pt;--mm-cabecalho-para-manchete:9.5mm;--mm-figura-acima:7mm;--mm-paragrafo-abaixo:2.6mm;--mm-fecho-acima:7mm;--mm-rodape-acima:10mm;--mm-vao-entre-blocos:4mm;--mm-vao-entre-folhas:6mm;--pt-filete-fino:0.5pt;--pt-filete-titulo:1.1pt;}
+*{box-sizing:border-box;}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;font-family:'Open Sans';font-weight:400;font-style:normal;font-size:var(--pt-corpo);line-height:var(--ent-corpo);color:var(--c-texto);font-variant-numeric:lining-nums;font-kerning:normal;font-synthesis:none;orphans:2;widows:2;}h1{margin:0 0 var(--mm-vao-entre-blocos);font-size:var(--pt-manchete);line-height:var(--ent-manchete);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}h2{margin:var(--mm-vao-entre-blocos) 0 var(--mm-paragrafo-abaixo);font-size:var(--pt-fecho);line-height:var(--ent-fecho);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}p{margin:0 0 var(--mm-paragrafo-abaixo);orphans:2;widows:2;}small,figcaption{font-size:var(--pt-legenda);line-height:var(--ent-legenda);color:var(--c-texto-pequeno);}sup{font-size:7.5pt;line-height:0;vertical-align:baseline;position:relative;top:-0.45em;}table{border-collapse:collapse;width:100%;}th,td{font-size:var(--pt-corpo);line-height:var(--ent-corpo);text-align:left;vertical-align:top;}tr{break-inside:avoid;}
+:root{--area-h:273mm;}
+
+:root{--f-borda:var(--c-fio);--f-linha:var(--c-texto-pequeno);--G:3mm;--CW:33%;}
+.folha{display:flex;flex-direction:column;justify-content:space-between;height:calc(var(--area-h) - 0.6mm);}
+.folha h1{margin:var(--mm-cabecalho-para-manchete) 0 0;font-size:var(--pt-manchete);}
+.tt{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:var(--pt-filete-titulo) solid var(--c-titulo);padding-bottom:1.6mm;}
+.tt h2{margin:0;font-size:var(--pt-fecho);line-height:1.2;}
+.tt .leg{display:flex;flex-wrap:wrap;gap:1mm 4.5mm;font-size:var(--pt-legenda);line-height:1.2;color:var(--c-texto-pequeno);}
+.tt .leg .lead{font-weight:600;color:var(--c-texto);}
+.lg{display:inline-flex;align-items:center;gap:1.3mm;white-space:nowrap;}
+.mk{width:2.8mm;height:2.8mm;flex:none;}
+.fer{margin-top:var(--mm-vao-entre-blocos);}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);column-gap:6mm;margin-top:3mm;}
+.ar{margin-bottom:2mm;}
+.ar h3{margin:0 0 1.4mm;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-destaque);padding-bottom:1mm;border-bottom:0.5pt solid var(--f-borda);}
+.ar ul{list-style:none;margin:0;padding:0;}
+.ar li{display:flex;gap:1.6mm;align-items:flex-start;margin:0 0 1.6mm;}
+.ar li .mk{margin-top:0.5mm;}
+.ar li b{display:block;font-size:var(--pt-corpo);line-height:1.2;font-weight:700;color:var(--c-texto);}
+.ar li span{display:block;font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);}
+.rod{border-top:var(--pt-filete-fino) solid var(--c-fio);padding-top:2mm;margin-top:var(--mm-vao-entre-blocos);display:flex;justify-content:space-between;gap:8mm;
+ font-size:var(--pt-rodape-fonte);line-height:1.38;color:var(--c-texto-pequeno);}
+.rod b{color:var(--c-texto);font-weight:600;} .rod .n{white-space:nowrap;font-weight:700;color:var(--c-titulo);}
+@media screen and (max-width:700px){
+ body{padding:5mm;}
+ .folha{height:auto;}
+ .cols{grid-template-columns:1fr;}
+ .tt{flex-wrap:wrap;} .rod{flex-wrap:wrap;gap:2mm;}
+}
+
+.zn{flex:0 0 auto;margin-top:var(--mm-vao-entre-blocos);display:flex;flex-direction:column;}
+.zn .zd,.zn .zf,.leg .zd,.leg .zf{display:inline-block;flex:none;box-sizing:border-box;width:4.2mm;height:2.8mm;border-radius:0.6mm;border:0.35mm solid var(--c-titulo);background:var(--c-fundo-cartao);}
+.zn .zf,.leg .zf{border:0.35mm dashed var(--f-linha);background:var(--c-branco);}
+.zn .raiz{flex:1 1 0;min-height:0;display:grid;gap:3mm;margin-top:2.5mm;}
+.zn .z{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:2mm;padding:2mm 2.2mm;border:0.35mm solid var(--c-titulo);
+ border-radius:1.2mm;background:var(--c-fundo-cartao);color:var(--c-texto);}
+.zn .z.fora{border:0.35mm dashed var(--f-linha);background:var(--c-branco);}
+.zn .zc{padding-bottom:1.2mm;border-bottom:0.5pt solid var(--f-borda);}
+.zn .z h3{margin:0;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-titulo);overflow-wrap:anywhere;}
+.zn .z h4{margin:0;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-destaque);overflow-wrap:anywhere;}
+.zn .nt{display:block;margin-top:0.5mm;font-size:var(--pt-cabecalho);line-height:1.2;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:var(--c-texto-pequeno);}
+.zn .it{display:flex;flex-direction:column;gap:1.2mm;}
+.zn .i{box-sizing:border-box;background:var(--c-branco);border:0.6pt solid var(--f-borda);border-left:1.4mm solid var(--c-titulo);border-radius:0.7mm;padding:1mm 1.8mm;}
+.zn .i b{display:block;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-titulo);overflow-wrap:anywhere;}
+.zn .i span{display:block;margin-top:0.4mm;font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);overflow-wrap:anywhere;}
+.zn .sub{flex:1 1 0;display:flex;flex-direction:column;gap:2mm;}
+.zn .sz{flex:1 1 auto;box-sizing:border-box;display:flex;flex-direction:column;gap:1.4mm;padding:1.6mm 1.8mm;border:0.35mm solid var(--f-borda);border-radius:1mm;background:var(--c-fundo);}
+.zn .sz.fora{border:0.35mm dashed var(--f-linha);background:var(--c-branco);}
+@media screen and (max-width:700px){
+ .zn{height:auto!important;}
+ .zn .raiz{display:flex!important;flex-direction:column;gap:3mm;}
+}
+</style></head><body><main class="folha f-a4"><h1>Exemplo: cada coisa mora em uma zona, e a borda diz de quem ela é.</h1><div class="zn" style="height:110mm"><div class="tt"><h2>Onde mora cada peça</h2><div class="leg"><span class="lead">Borda:</span><span class="lg"><i class="zd"></i>nossa (2)</span><span class="lg"><i class="zf"></i>de fora (1)</span></div></div><div class="raiz" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr)"><div class="z"><div class="zc"><h3>Servidor da empresa</h3><span class="nt">rede interna</span></div><div class="sub"><div class="sz"><div class="zc"><h4>Aplicação</h4></div><div class="it"><div class="i"><b>Portal</b><span>recebe o pedido</span></div><div class="i"><b>Serviço de regras</b><span>decide o fluxo</span></div></div></div><div class="sz"><div class="zc"><h4>Dados</h4></div><div class="it"><div class="i"><b>Banco de pedidos</b><span>guarda o histórico</span></div><div class="i"><b>Fila de tarefas</b><span>ordena o trabalho</span></div></div></div></div></div><div class="z fora"><div class="zc"><h3>Nuvem do parceiro</h3><span class="nt">rede externa</span></div><div class="it"><div class="i"><b>Envio de e-mail</b><span>avisa o cliente</span></div><div class="i"><b>Pagamento</b><span>confirma a cobrança</span></div></div></div></div></div><div class="fer"><div class="tt"><h2>O que mora em cada zona</h2><div class="leg"><span class="lead">Marcador:</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg>só lê (2)</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg>grava ou age (2)</span></div></div><div class="cols"><div class="col"><section class="ar"><h3>Servidor da empresa</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Portal</b><span>recebe e valida o pedido</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Banco de pedidos</b><span>guarda o histórico de cada pedido</span></div></li></ul></section></div><div class="col"><section class="ar"><h3>Nuvem do parceiro</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Envio de e-mail</b><span>só recebe o texto pronto</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Pagamento</b><span>devolve a confirmação da cobrança</span></div></li></ul></section></div></div></div><div class="rod"><div><b>Fontes:</b> exemplo, sem dado real; em folha nova, as fontes e a data de medição.</div><div class="n">Folha M4</div></div></main></body></html>

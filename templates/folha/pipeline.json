@@ -1,0 +1,20 @@
+{
+ "tipo": "folha",
+ "slug": "folha-pipeline",
+ "exemplo": true,
+ "subtipo": "pipeline",
+ "contexto": "Esteira",
+ "titulo_doc": "Modelo de folha técnica em pipeline · dezembro de 2026",
+ "ajuste": {
+  "a4": {
+   "corpo": [8.5, 10.5],
+   "pipeline_mm": 112
+  },
+  "a5": {
+   "corpo": [8.5, 8.5],
+   "manchete": 18.6,
+   "pipeline_mm": 86
+  }
+ },
+ "nota": "subtipo pipeline (T3): pipeline_mm = altura do desenho (as trilhas dividem essa altura); 1 a 3 trilhas de 3 a 5 etapas; portao tipo barra (bloqueia) ou comenta (so avisa); conteudo so em .json"
+}

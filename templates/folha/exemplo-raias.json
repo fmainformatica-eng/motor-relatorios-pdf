@@ -1,0 +1,40 @@
+{
+ "_aviso": "EXEMPLO, sem dado real: atores, passos e textos sao inventados para mostrar o molde. Em folha nova, cada passo vem de codigo ou documento, com fonte e data.",
+ "secao": "Fluxo",
+ "topo": "Modelo de folha técnica em raias · dezembro de 2026",
+ "folha": "M2",
+ "manchete": "Exemplo: uma raia por ator, e o pedido avança para a direita.",
+ "raias": {
+  "titulo": "Do envio à entrega",
+  "legenda_titulo": "Marcador:",
+  "legenda": [["lê", "só lê (2)"], ["grava", "grava ou age (4)"]],
+  "estacoes": ["Pedido", "Triagem", "Execução", "Entrega"],
+  "atores": [
+   {"nome": "Cliente", "passos": [
+    {"id": "a1", "col": 0, "t": "Abre o pedido", "d": "pelo portal", "tipo": "grava"},
+    {"id": "a2", "col": 3, "t": "Confere", "d": "aceita ou ajusta", "tipo": "lê"}]},
+   {"nome": "Eva", "passos": [
+    {"id": "b1", "col": 1, "t": "Classifica", "d": "tipo e urgência", "tipo": "lê"}]},
+   {"nome": "Equipe", "passos": [
+    {"id": "c1", "col": 2, "t": "Executa", "d": "segue o plano", "tipo": "grava"}]},
+   {"nome": "Sistema", "passos": [
+    {"id": "d1", "col": 1, "t": "Registra", "d": "guarda o pedido", "tipo": "grava"},
+    {"id": "d2", "col": 3, "t": "Publica", "d": "libera o resultado", "tipo": "grava"}]}
+  ],
+  "setas": [["a1", "b1"], ["a1", "d1"], ["b1", "c1"], ["d1", "c1", "aux"], ["c1", "d2"], ["d2", "a2"]]
+ },
+ "catalogo": {
+  "titulo": "Quem faz cada passo",
+  "legenda_titulo": "Marcador:",
+  "legenda": [["lê", "só lê (2)"], ["grava", "grava ou age (4)"]],
+  "areas": [
+   {"nome": "Pessoas", "itens": [
+    ["Cliente", "abre o pedido e confere a entrega", "grava"],
+    ["Equipe", "executa o plano combinado", "grava"]]},
+   {"nome": "Sistemas", "itens": [
+    ["Eva", "classifica o pedido por tipo e urgência", "lê"],
+    ["Sistema", "registra o pedido e publica o resultado", "grava"]]}
+  ]
+ },
+ "fontes": "Fontes: exemplo, sem dado real; em folha nova, as fontes e a data de medição."
+}

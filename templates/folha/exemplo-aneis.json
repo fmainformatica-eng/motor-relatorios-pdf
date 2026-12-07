@@ -1,0 +1,32 @@
+{
+ "_aviso": "EXEMPLO, sem dado real: anéis, barreiras e textos são inventados para mostrar o molde. Em folha nova, cada anel vem de código ou documento, com fonte e data.",
+ "secao": "Segurança",
+ "topo": "Modelo de folha técnica em anéis · dezembro de 2026",
+ "folha": "M6",
+ "manchete": "Exemplo: quatro anéis de defesa protegem o dado no centro.",
+ "aneis": {
+  "titulo": "Da internet ao dado",
+  "sentido": "de fora para dentro",
+  "aneis": [
+   {"nome": "Borda", "d": "filtra o que chega da internet", "barra": ["Firewall", "Limite de pedidos"]},
+   {"nome": "Acesso", "d": "confirma quem é a pessoa e o que ela pode", "barra": ["Login", "Segundo fator", "Perfis"]},
+   {"nome": "Aplicação", "d": "valida cada pedido antes de executar", "barra": ["Validação", "Registro de ações"]},
+   {"nome": "Dados", "d": "guarda tudo cifrado e com cópia", "barra": ["Cifra", "Backup diário"]}
+  ],
+  "nucleo": {"nome": "Dado do cliente", "d": "só chega aqui quem passou pelos quatro anéis"}
+ },
+ "catalogo": {
+  "titulo": "Quem cuida de cada anel",
+  "legenda_titulo": "Marcador:",
+  "legenda": [["lê", "só lê"], ["grava", "grava ou age"]],
+  "areas": [
+   {"nome": "Perímetro", "itens": [
+    ["Borda", "barra o tráfego fora do padrão", "grava"],
+    ["Acesso", "consulta o cadastro de perfis", "lê"]]},
+   {"nome": "Interior", "itens": [
+    ["Aplicação", "registra cada ação executada", "grava"],
+    ["Dados", "consulta e guarda sob cifra", "lê"]]}
+  ]
+ },
+ "fontes": "Fontes: exemplo, sem dado real."
+}

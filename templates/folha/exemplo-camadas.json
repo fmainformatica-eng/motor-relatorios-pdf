@@ -1,0 +1,37 @@
+{
+ "_aviso": "EXEMPLO, sem dado real: camadas, decisões e textos são inventados para mostrar o molde. Em folha nova, cada camada vem de código ou documento, com fonte e data.",
+ "secao": "Arquitetura",
+ "topo": "Modelo de folha técnica em camadas · dezembro de 2026",
+ "folha": "M5",
+ "manchete": "Exemplo: cada camada se apoia na de baixo e guarda uma decisão.",
+ "camadas": {
+  "titulo": "Do uso ao armazenamento",
+  "legenda_texto": "depende da camada de baixo",
+  "rotulo_camada": "Camada",
+  "rotulo_decisao": "Decisão da camada",
+  "camadas": [
+   {"nome": "Interface", "d": "telas e painéis que a pessoa usa", "itens": ["Portal", "Painel", "Aplicativo"],
+    "decisao": "Uma tela por tarefa", "decisao_d": "cada fluxo cabe em um passo visível"},
+   {"nome": "Serviços", "d": "regras do negócio expostas por API", "itens": ["Pedidos", "Cobrança", "Avisos"],
+    "decisao": "Regra mora em um só serviço", "decisao_d": "a interface chama, nunca recalcula"},
+   {"nome": "Dados", "d": "o que o sistema guarda e consulta", "itens": ["Banco", "Fila", "Arquivos"],
+    "decisao": "Um dono por tabela", "decisao_d": "só o serviço dono grava"},
+   {"nome": "Infraestrutura", "d": "máquinas, rede e rotinas de cópia", "itens": ["Contêineres", "Rede", "Backup"],
+    "decisao": "Tudo recriável por script", "decisao_d": "ambiente novo sobe em minutos"}
+  ]
+ },
+ "catalogo": {
+  "titulo": "Quem mantém cada camada",
+  "legenda_titulo": "Marcador:",
+  "legenda": [["lê", "só lê"], ["grava", "grava ou age"]],
+  "areas": [
+   {"nome": "Produto", "itens": [
+    ["Interface", "mostra o estado e recebe os pedidos", "lê"],
+    ["Serviços", "aplicam as regras do negócio", "grava"]]},
+   {"nome": "Plataforma", "itens": [
+    ["Dados", "guardam o histórico dos pedidos", "grava"],
+    ["Infraestrutura", "mantém tudo no ar e copiado", "grava"]]}
+  ]
+ },
+ "fontes": "Fontes: exemplo, sem dado real."
+}

@@ -1,0 +1,58 @@
+{
+ "tipo": "B",
+ "nome": "Estudo",
+ "slug": "documento-B",
+ "permitidos": [
+  "manchete",
+  "lead",
+  "texto",
+  "secao",
+  "tabela_preco",
+  "tabela_leve",
+  "tabela_pilha",
+  "nota",
+  "fontes",
+  "pergunta",
+  "grafico",
+  "fecho",
+  "passos"
+ ],
+ "obrigatorios": [
+  "manchete",
+  "lead",
+  "secao",
+  "fontes"
+ ],
+ "max_folhas": {
+  "a4": 3,
+  "a5": 6
+ },
+ "ultima_min": 0.5,
+ "ajuste": {
+  "a4": {
+   "corpo": [
+    10,
+    10.5
+   ],
+   "vao": [
+    3.5,
+    4.5
+   ]
+  },
+  "a5": {
+   "corpo": [
+    8.5,
+    8.5
+   ],
+   "vao": [
+    3.5,
+    4.5
+   ]
+  }
+ },
+ "meio_min": 0.7,
+ "composicao": {
+  "min_graficos": 1,
+  "max_tabelas_seguidas": 1
+ }
+}

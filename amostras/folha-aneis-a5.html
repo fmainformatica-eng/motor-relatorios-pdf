@@ -1,0 +1,58 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exemplo: quatro anéis de defesa protegem o dado no centro.</title><style>
+@font-face{font-family:'Open Sans';font-weight:400;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Regular.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:600;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-SemiBold.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:700;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Bold.ttf') format('truetype');}
+@page :right{size:148mm 210mm;margin:10mm 10mm 18mm 17mm;}
+@page :left{size:148mm 210mm;margin:10mm 17mm 18mm 10mm;}
+:root{--c-titulo:#153d63;--c-texto:#000000;--c-texto-pequeno:#4d4d4d;--c-destaque:#156082;--c-fundo:#f2f2f2;--c-fundo-cartao:#e8eef3;--c-fio:#d9d9d9;--c-sobre-escuro-texto:#dfe6f1;--c-sobre-escuro-rotulo:#9fcde0;--c-branco:#ffffff;--pt-manchete:18.6pt;--ent-manchete:1.18;--pt-corpo:8.5pt;--ent-corpo:1.5;--pt-cartao-titulo:9pt;--ent-cartao-titulo:1.28;--pt-fecho:11.4pt;--ent-fecho:1.34;--pt-numero-grande:27pt;--ent-numero-grande:1;--pt-legenda:8.3pt;--ent-legenda:1.32;--pt-rotulo-desenho:8.4pt;--pt-cabecalho:7.5pt;--pt-rodape-fonte:7.7pt;--ent-rodape-fonte:1.38;--pt-folio:8.6pt;--pt-sumario-titulo:26pt;--pt-sumario-capitulo:11pt;--pt-sumario-linha:8.5pt;--pt-abertura-rotulo:11pt;--pt-abertura-numero:110pt;--pt-abertura-titulo:30pt;--pt-abertura-linha-numero:17pt;--pt-abertura-linha-titulo:11.5pt;--mm-cabecalho-para-manchete:9.5mm;--mm-figura-acima:7mm;--mm-paragrafo-abaixo:2.6mm;--mm-fecho-acima:7mm;--mm-rodape-acima:10mm;--mm-vao-entre-blocos:4mm;--mm-vao-entre-folhas:6mm;--pt-filete-fino:0.5pt;--pt-filete-titulo:1.1pt;}
+*{box-sizing:border-box;}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;font-family:'Open Sans';font-weight:400;font-style:normal;font-size:var(--pt-corpo);line-height:var(--ent-corpo);color:var(--c-texto-pequeno);font-variant-numeric:lining-nums;font-kerning:normal;font-synthesis:none;orphans:2;widows:2;}h1{margin:0 0 var(--mm-vao-entre-blocos);font-size:var(--pt-manchete);line-height:var(--ent-manchete);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}h2{margin:var(--mm-vao-entre-blocos) 0 var(--mm-paragrafo-abaixo);font-size:var(--pt-fecho);line-height:var(--ent-fecho);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}p{margin:0 0 var(--mm-paragrafo-abaixo);orphans:2;widows:2;}small,figcaption{font-size:var(--pt-legenda);line-height:var(--ent-legenda);color:var(--c-texto-pequeno);}sup{font-size:7.5pt;line-height:0;vertical-align:baseline;position:relative;top:-0.45em;}table{border-collapse:collapse;width:100%;}th,td{font-size:var(--pt-corpo);line-height:var(--ent-corpo);text-align:left;vertical-align:top;}tr{break-inside:avoid;}
+:root{--area-h:182mm;}
+
+:root{--f-borda:var(--c-fio);--f-linha:var(--c-texto-pequeno);--G:3mm;--CW:33%;}
+.folha{display:flex;flex-direction:column;justify-content:space-between;height:calc(var(--area-h) - 0.6mm);}
+.folha h1{margin:var(--mm-cabecalho-para-manchete) 0 0;font-size:var(--pt-manchete);}
+.tt{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:var(--pt-filete-titulo) solid var(--c-titulo);padding-bottom:1.6mm;}
+.tt h2{margin:0;font-size:var(--pt-fecho);line-height:1.2;}
+.tt .leg{display:flex;flex-wrap:wrap;gap:1mm 4.5mm;font-size:var(--pt-legenda);line-height:1.2;color:var(--c-texto-pequeno);}
+.tt .leg .lead{font-weight:600;color:var(--c-texto);}
+.lg{display:inline-flex;align-items:center;gap:1.3mm;white-space:nowrap;}
+.mk{width:2.8mm;height:2.8mm;flex:none;}
+.fer{margin-top:var(--mm-vao-entre-blocos);}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);column-gap:6mm;margin-top:3mm;}
+.ar{margin-bottom:2mm;}
+.ar h3{margin:0 0 1.4mm;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-destaque);padding-bottom:1mm;border-bottom:0.5pt solid var(--f-borda);}
+.ar ul{list-style:none;margin:0;padding:0;}
+.ar li{display:flex;gap:1.6mm;align-items:flex-start;margin:0 0 1.6mm;}
+.ar li .mk{margin-top:0.5mm;}
+.ar li b{display:block;font-size:var(--pt-corpo);line-height:1.2;font-weight:700;color:var(--c-texto);}
+.ar li span{display:block;font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);}
+.rod{border-top:var(--pt-filete-fino) solid var(--c-fio);padding-top:2mm;margin-top:var(--mm-vao-entre-blocos);display:flex;justify-content:space-between;gap:8mm;
+ font-size:var(--pt-rodape-fonte);line-height:1.38;color:var(--c-texto-pequeno);}
+.rod b{color:var(--c-texto);font-weight:600;} .rod .n{white-space:nowrap;font-weight:700;color:var(--c-titulo);}
+@media screen and (max-width:700px){
+ body{padding:5mm;}
+ .folha{height:auto;}
+ .cols{grid-template-columns:1fr;}
+ .tt{flex-wrap:wrap;} .rod{flex-wrap:wrap;gap:2mm;}
+}
+
+.anw{flex:0 0 auto;margin-top:var(--mm-vao-entre-blocos);}
+.an{margin-top:2.5mm;display:flex;flex-direction:column;}
+.an .rg{flex:1 1 0;min-height:0;display:flex;flex-direction:column;box-sizing:border-box;
+ background:color-mix(in srgb,var(--c-titulo) var(--tom),#ffffff);border:0.6pt solid var(--f-borda);border-radius:2.4mm;
+ padding:1.8mm var(--ins) var(--ins);}
+.an .rh{flex:0 0 auto;display:grid;grid-template-columns:28% 1fr;column-gap:3mm;align-items:baseline;padding-bottom:1.4mm;}
+.an .rh h3{margin:0;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-titulo);}
+.an .rh p{margin:0;font-size:var(--pt-corpo);line-height:1.3;color:var(--c-texto);}
+.an .rh ul{grid-column:2;list-style:none;margin:1mm 0 0;padding:0;display:flex;flex-wrap:wrap;gap:0.8mm;}
+.an .rh li{background:var(--c-branco);border:0.6pt solid var(--f-borda);border-radius:0.9mm;padding:0.2mm 1.5mm;
+ font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);}
+.an .nu{flex:1 1 0;min-height:0;box-sizing:border-box;background:var(--c-titulo);border-radius:1.6mm;padding:2mm 4mm;
+ display:flex;flex-direction:column;justify-content:center;text-align:center;}
+.an .nu h3{margin:0;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-branco);}
+.an .nu p{margin:0.6mm 0 0;font-size:var(--pt-legenda);line-height:1.3;color:var(--c-sobre-escuro-texto);}
+@media screen and (max-width:700px){
+ .an{height:auto!important;} .an .rg{--ins:2.5mm!important;}
+ .an .rh{grid-template-columns:1fr;row-gap:0.6mm;} .an .rh ul{grid-column:1;}
+}
+</style></head><body><main class="folha f-a5"><h1>Exemplo: quatro anéis de defesa protegem o dado no centro.</h1><div class="anw"><div class="tt"><h2>Da internet ao dado</h2><div class="leg"><span class="lead">Leitura:</span><span>de fora para dentro</span></div></div><div class="an" style="height:82mm"><div class="rg" style="--tom:7%;--ins:4.6mm"><div class="rh"><h3>Borda</h3><p>filtra o que chega da internet</p><ul><li>Firewall</li><li>Limite de pedidos</li></ul></div><div class="rg" style="--tom:14%;--ins:4.6mm"><div class="rh"><h3>Acesso</h3><p>confirma quem é a pessoa e o que ela pode</p><ul><li>Login</li><li>Segundo fator</li><li>Perfis</li></ul></div><div class="rg" style="--tom:20%;--ins:4.6mm"><div class="rh"><h3>Aplicação</h3><p>valida cada pedido antes de executar</p><ul><li>Validação</li><li>Registro de ações</li></ul></div><div class="rg" style="--tom:27%;--ins:4.6mm"><div class="rh"><h3>Dados</h3><p>guarda tudo cifrado e com cópia</p><ul><li>Cifra</li><li>Backup diário</li></ul></div><div class="nu"><h3>Dado do cliente</h3><p>só chega aqui quem passou pelos quatro anéis</p></div></div></div></div></div></div></div><div class="fer"><div class="tt"><h2>Quem cuida de cada anel</h2><div class="leg"><span class="lead">Marcador:</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg>só lê</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg>grava ou age</span></div></div><div class="cols"><div class="col"><section class="ar"><h3>Perímetro</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Borda</b><span>barra o tráfego fora do padrão</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Acesso</b><span>consulta o cadastro de perfis</span></div></li></ul></section></div><div class="col"><section class="ar"><h3>Interior</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Aplicação</b><span>registra cada ação executada</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Dados</b><span>consulta e guarda sob cifra</span></div></li></ul></section></div></div></div><div class="rod"><div><b>Fontes:</b> exemplo, sem dado real.</div><div class="n">Folha M6</div></div></main></body></html>

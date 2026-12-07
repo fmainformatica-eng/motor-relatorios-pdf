@@ -1,0 +1,40 @@
+{
+ "_aviso": "EXEMPLO, sem dado real: etapas, portoes e textos sao inventados para mostrar o molde. Em folha nova, cada etapa vem de codigo ou documento, com fonte e data.",
+ "secao": "Esteira",
+ "topo": "Modelo de folha técnica em pipeline · dezembro de 2026",
+ "folha": "M3",
+ "manchete": "Exemplo: o pedido só avança quando o portão da etapa deixa.",
+ "pipeline": {
+  "titulo": "Entrada à entrega",
+  "legenda_titulo": "Portão:",
+  "legenda": [["barra", "barra (3)"], ["comenta", "só comenta (1)"]],
+  "trilhas": [
+   {"nome": "Todo pedido", "entra": "Pedido aberto", "sai": "Entregue",
+    "etapas": [
+     {"t": "Cadastro", "d": "dados do pedido", "portao": {"tipo": "barra", "t": "barra se faltar campo"}},
+     {"t": "Triagem", "d": "tipo e urgência", "portao": {"tipo": "comenta", "t": "comenta se a urgência divergir"}},
+     {"t": "Execução", "d": "a equipe cumpre o plano", "portao": {"tipo": "barra", "t": "barra se o teste falhar"}},
+     {"t": "Entrega", "d": "publica o resultado"}]},
+   {"nome": "Pedido de risco", "entra": "Risco alto", "sai": "Entregue",
+    "etapas": [
+     {"t": "Análise", "d": "avalia o impacto", "portao": {"tipo": "barra", "t": "barra sem parecer"}},
+     {"t": "Revisão", "d": "segunda pessoa confere"},
+     {"t": "Execução", "d": "segue o plano revisado"},
+     {"t": "Entrega", "d": "publica e avisa"}]}
+  ]
+ },
+ "catalogo": {
+  "titulo": "O que cada portão confere",
+  "legenda_titulo": "Marcador:",
+  "legenda": [["lê", "só lê (2)"], ["grava", "grava ou age (2)"]],
+  "areas": [
+   {"nome": "Portões que barram", "itens": [
+    ["Cadastro", "confere os campos obrigatórios do pedido", "lê"],
+    ["Execução", "roda o teste do plano e barra se falhar", "grava"],
+    ["Análise", "pede o parecer antes de seguir", "lê"]]},
+   {"nome": "Portão que comenta", "itens": [
+    ["Triagem", "anota a divergência de urgência para a equipe", "grava"]]}
+  ]
+ },
+ "fontes": "Fontes: exemplo, sem dado real; em folha nova, as fontes e a data de medição."
+}

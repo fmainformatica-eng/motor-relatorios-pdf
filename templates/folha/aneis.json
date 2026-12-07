@@ -1,0 +1,20 @@
+{
+ "tipo": "folha",
+ "slug": "folha-aneis",
+ "exemplo": true,
+ "subtipo": "aneis",
+ "contexto": "Segurança",
+ "titulo_doc": "Modelo de folha técnica em anéis · dezembro de 2026",
+ "ajuste": {
+  "a4": {
+   "corpo": [8.5, 10.5],
+   "aneis_mm": 140
+  },
+  "a5": {
+   "corpo": [8.5, 8.5],
+   "manchete": 18.6,
+   "aneis_mm": 82
+  }
+ },
+ "nota": "subtipo aneis (T6): aneis_mm = altura do desenho; recuo_mm = recuo por anel (padrao 7 A4, 4,6 A5); 2 a 5 aneis de fora para dentro mais o nucleo; conteudo so em .json"
+}

@@ -1,0 +1,35 @@
+{
+ "_aviso": "EXEMPLO, sem dado real: serviços, critérios e estados são inventados para mostrar o molde. Em folha nova, cada célula vem de medição, com fonte e data.",
+ "secao": "Cobertura",
+ "topo": "Modelo de folha técnica em matriz · dezembro de 2026",
+ "folha": "M7",
+ "manchete": "Exemplo: cinco serviços lado a lado em quatro critérios.",
+ "matriz": {
+  "titulo": "Cobertura por serviço",
+  "rotulo_linha": "Serviço",
+  "colunas": ["Teste", "Cópia", "Alerta", "Painel"],
+  "legenda": [["sim", "completo"], ["parcial", "parcial"], ["nao", "vazio"]],
+  "linhas": [
+   {"nome": "Pedidos", "d": "recebe e valida", "celulas": ["sim", "sim", "sim", {"e": "parcial", "n": "só leitura"}]},
+   {"nome": "Cobrança", "d": "gera o boleto", "celulas": ["sim", "sim", "parcial", "sim"]},
+   {"nome": "Avisos", "d": "envia mensagens", "celulas": ["parcial", "nao", "sim", "nao"]},
+   {"nome": "Relatórios", "d": "monta os números", "celulas": ["parcial", "sim", "nao", "sim"]},
+   {"nome": "Cadastro", "d": "guarda as pessoas", "celulas": ["sim", "sim", "sim", "sim"]}
+  ],
+  "nota": "Leitura: cada linha é um serviço; o marcador cheio é critério completo."
+ },
+ "catalogo": {
+  "titulo": "O que cada critério mede",
+  "legenda_titulo": "Marcador:",
+  "legenda": [["lê", "só lê"], ["grava", "grava ou age"]],
+  "areas": [
+   {"nome": "Qualidade", "itens": [
+    ["Teste", "roda a cada mudança", "grava"],
+    ["Cópia", "guarda uma versão por dia", "grava"]]},
+   {"nome": "Operação", "itens": [
+    ["Alerta", "avisa a equipe de falhas", "lê"],
+    ["Painel", "mostra o estado em uma tela", "lê"]]}
+  ]
+ },
+ "fontes": "Fontes: exemplo, sem dado real."
+}

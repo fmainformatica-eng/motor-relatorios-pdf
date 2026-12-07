@@ -1,0 +1,24 @@
+# cache e segredos
+__pycache__/
+*.pyc
+.env
+.env.*
+
+# saídas geradas dos testes (regeneráveis pelo código)
+nucleo/teste/saida/
+nucleo/teste/png/
+nucleo/teste/*.pdf
+nucleo/teste/*.png
+nucleo/teste/*.html
+
+# fora do repositório: dado de empresa (custos, valores, cronograma) ou nomes de pessoas
+ref/
+templates/documento/exemplos/A.json
+templates/documento/exemplos/C.json
+templates/documento/exemplos/D.json
+amostras/documento-A-*
+amostras/documento-C-*
+amostras/documento-D-*
+amostras/png/documento-A-*
+amostras/png/documento-C-*
+amostras/png/documento-D-*

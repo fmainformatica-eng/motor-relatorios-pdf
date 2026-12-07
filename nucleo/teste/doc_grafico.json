@@ -1,0 +1,33 @@
+{
+ "contexto": "AMOSTRA",
+ "titulo_doc": "Atendimento do Exemplo",
+ "blocos": [
+  {"tipo": "pergunta", "texto": "Como está o atendimento do projeto Exemplo hoje? (AMOSTRA, dados fictícios)"},
+  {"tipo": "manchete", "texto": "O atendimento do Exemplo resolve 127 de 189 chamados sem o time."},
+  {"tipo": "lead", "texto": "Dos 189 chamados do mês, 127 se resolveram sem ninguém do time, 50 pediram apoio e 12 foram escalados. O Financeiro concentra a maior fila e define o ritmo da próxima etapa."},
+  {"tipo": "kpis", "itens": [
+    {"valor": "127", "legenda": "chamados resolvidos sem o time", "principal": true},
+    {"valor": "189", "legenda": "chamados abertos no mês"},
+    {"valor": "12", "legenda": "escalados ao time"}]},
+  {"tipo": "grafico", "nome": "barras_ordenadas", "legenda": "Horas de espera por área, em ordem. O Financeiro lidera com 58 h.",
+   "dados": {"itens": [
+     {"rotulo": "Financeiro", "valor": 58, "destaque": true},
+     {"rotulo": "Atendimento", "valor": 42},
+     {"rotulo": "Estoque", "valor": 31},
+     {"rotulo": "Compras", "valor": 24},
+     {"rotulo": "Expedição", "valor": 17}], "sufixo": " h"}},
+  {"tipo": "texto", "texto": "A espera cai quando a área já tem a regra escrita. Atendimento e Estoque têm a regra no sistema; o Financeiro ainda depende de conferência manual, e é ali que a fila cresce."},
+  {"tipo": "grafico", "nome": "waffle", "legenda": "Cada quadrado é um chamado. Os 127 em azul chegaram ao fim sem o time.",
+   "dados": {"classes": [
+     {"rotulo": "resolvidos sem o time", "n": 127, "destaque": true},
+     {"rotulo": "com apoio do time", "n": 50},
+     {"rotulo": "escalados", "n": 12}], "unidade": "chamados"}},
+  {"tipo": "estado", "linhas": [
+     ["Feito", "Regra do Atendimento e do Estoque no sistema"],
+     ["Em andamento", "Conferência do Financeiro, 3 de 8 regras escritas"],
+     ["Medido", "127 de 189 chamados sem o time no mês"]],
+   "falta": "Escrever as 5 regras restantes do Financeiro até o fim do mês"},
+  {"tipo": "fecho", "texto": "Cinco regras escritas no Financeiro levam o atendimento sem o time de 67% para perto de 80%."},
+  {"tipo": "fontes", "itens": ["Dados fictícios de amostra, sem origem real.", "Contagem de chamados do mês de exemplo."], "validade": "Amostra de teste, sem validade."}
+ ]
+}

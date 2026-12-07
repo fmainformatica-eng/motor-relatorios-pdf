@@ -1,0 +1,68 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exemplo: o pedido só avança quando o portão da etapa deixa.</title><style>
+@font-face{font-family:'Open Sans';font-weight:400;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Regular.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:600;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-SemiBold.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:700;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Bold.ttf') format('truetype');}
+@page :right{size:148mm 210mm;margin:10mm 10mm 18mm 17mm;}
+@page :left{size:148mm 210mm;margin:10mm 17mm 18mm 10mm;}
+:root{--c-titulo:#153d63;--c-texto:#000000;--c-texto-pequeno:#4d4d4d;--c-destaque:#156082;--c-fundo:#f2f2f2;--c-fundo-cartao:#e8eef3;--c-fio:#d9d9d9;--c-sobre-escuro-texto:#dfe6f1;--c-sobre-escuro-rotulo:#9fcde0;--c-branco:#ffffff;--pt-manchete:18.6pt;--ent-manchete:1.18;--pt-corpo:8.5pt;--ent-corpo:1.5;--pt-cartao-titulo:9pt;--ent-cartao-titulo:1.28;--pt-fecho:11.4pt;--ent-fecho:1.34;--pt-numero-grande:27pt;--ent-numero-grande:1;--pt-legenda:8.3pt;--ent-legenda:1.32;--pt-rotulo-desenho:8.4pt;--pt-cabecalho:7.5pt;--pt-rodape-fonte:7.7pt;--ent-rodape-fonte:1.38;--pt-folio:8.6pt;--pt-sumario-titulo:26pt;--pt-sumario-capitulo:11pt;--pt-sumario-linha:8.5pt;--pt-abertura-rotulo:11pt;--pt-abertura-numero:110pt;--pt-abertura-titulo:30pt;--pt-abertura-linha-numero:17pt;--pt-abertura-linha-titulo:11.5pt;--mm-cabecalho-para-manchete:9.5mm;--mm-figura-acima:7mm;--mm-paragrafo-abaixo:2.6mm;--mm-fecho-acima:7mm;--mm-rodape-acima:10mm;--mm-vao-entre-blocos:4mm;--mm-vao-entre-folhas:6mm;--pt-filete-fino:0.5pt;--pt-filete-titulo:1.1pt;}
+*{box-sizing:border-box;}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;font-family:'Open Sans';font-weight:400;font-style:normal;font-size:var(--pt-corpo);line-height:var(--ent-corpo);color:var(--c-texto-pequeno);font-variant-numeric:lining-nums;font-kerning:normal;font-synthesis:none;orphans:2;widows:2;}h1{margin:0 0 var(--mm-vao-entre-blocos);font-size:var(--pt-manchete);line-height:var(--ent-manchete);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}h2{margin:var(--mm-vao-entre-blocos) 0 var(--mm-paragrafo-abaixo);font-size:var(--pt-fecho);line-height:var(--ent-fecho);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}p{margin:0 0 var(--mm-paragrafo-abaixo);orphans:2;widows:2;}small,figcaption{font-size:var(--pt-legenda);line-height:var(--ent-legenda);color:var(--c-texto-pequeno);}sup{font-size:7.5pt;line-height:0;vertical-align:baseline;position:relative;top:-0.45em;}table{border-collapse:collapse;width:100%;}th,td{font-size:var(--pt-corpo);line-height:var(--ent-corpo);text-align:left;vertical-align:top;}tr{break-inside:avoid;}
+:root{--area-h:182mm;}
+
+:root{--f-borda:var(--c-fio);--f-linha:var(--c-texto-pequeno);--G:3mm;--CW:33%;}
+.folha{display:flex;flex-direction:column;justify-content:space-between;height:calc(var(--area-h) - 0.6mm);}
+.folha h1{margin:var(--mm-cabecalho-para-manchete) 0 0;font-size:var(--pt-manchete);}
+.tt{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:var(--pt-filete-titulo) solid var(--c-titulo);padding-bottom:1.6mm;}
+.tt h2{margin:0;font-size:var(--pt-fecho);line-height:1.2;}
+.tt .leg{display:flex;flex-wrap:wrap;gap:1mm 4.5mm;font-size:var(--pt-legenda);line-height:1.2;color:var(--c-texto-pequeno);}
+.tt .leg .lead{font-weight:600;color:var(--c-texto);}
+.lg{display:inline-flex;align-items:center;gap:1.3mm;white-space:nowrap;}
+.mk{width:2.8mm;height:2.8mm;flex:none;}
+.fer{margin-top:var(--mm-vao-entre-blocos);}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);column-gap:6mm;margin-top:3mm;}
+.ar{margin-bottom:2mm;}
+.ar h3{margin:0 0 1.4mm;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-destaque);padding-bottom:1mm;border-bottom:0.5pt solid var(--f-borda);}
+.ar ul{list-style:none;margin:0;padding:0;}
+.ar li{display:flex;gap:1.6mm;align-items:flex-start;margin:0 0 1.6mm;}
+.ar li .mk{margin-top:0.5mm;}
+.ar li b{display:block;font-size:var(--pt-corpo);line-height:1.2;font-weight:700;color:var(--c-texto);}
+.ar li span{display:block;font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);}
+.rod{border-top:var(--pt-filete-fino) solid var(--c-fio);padding-top:2mm;margin-top:var(--mm-vao-entre-blocos);display:flex;justify-content:space-between;gap:8mm;
+ font-size:var(--pt-rodape-fonte);line-height:1.38;color:var(--c-texto-pequeno);}
+.rod b{color:var(--c-texto);font-weight:600;} .rod .n{white-space:nowrap;font-weight:700;color:var(--c-titulo);}
+@media screen and (max-width:700px){
+ body{padding:5mm;}
+ .folha{height:auto;}
+ .cols{grid-template-columns:1fr;}
+ .tt{flex-wrap:wrap;} .rod{flex-wrap:wrap;gap:2mm;}
+}
+
+.pl{flex:0 0 auto;margin-top:var(--mm-vao-entre-blocos);display:flex;flex-direction:column;}
+.pl .gb,.pl .gc,.leg .gb,.leg .gc{display:inline-block;flex:none;box-sizing:border-box;width:1.2mm;height:3mm;border:0.5pt solid var(--c-titulo);}
+.pl .gb,.leg .gb{background:var(--c-titulo);} .pl .gc,.leg .gc{background:var(--c-branco);}
+.pl .corpo{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:3mm;margin-top:2.5mm;}
+.pl .tr{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:1.2mm;}
+.pl .tn{display:flex;justify-content:space-between;gap:3mm;align-items:baseline;font-size:var(--pt-cabecalho);line-height:1.2;
+ font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:var(--c-titulo);}
+.pl .tn span{font-weight:600;letter-spacing:0;text-transform:none;font-size:var(--pt-legenda);color:var(--c-texto-pequeno);}
+.pl .fio{flex:1 1 0;min-height:0;display:grid;align-items:stretch;}
+.pl .et{box-sizing:border-box;min-width:0;background:var(--c-fundo-cartao);border:0.6pt solid var(--f-borda);border-top:1.4pt solid var(--c-titulo);
+ border-radius:0.9mm;padding:1.8mm 2mm;display:flex;flex-direction:column;color:var(--c-texto);}
+.pl .et .n{font-size:var(--pt-cabecalho);line-height:1;font-weight:700;color:var(--c-destaque);margin-bottom:0.8mm;}
+.pl .et h3{margin:0;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-titulo);overflow-wrap:anywhere;}
+.pl .et p{margin:0.8mm 0 0;font-size:var(--pt-legenda);line-height:1.28;color:var(--c-texto-pequeno);overflow-wrap:anywhere;}
+.pl .et .pq{margin-top:auto;padding-top:1.4mm;display:flex;gap:1.3mm;align-items:flex-start;font-size:var(--pt-legenda);line-height:1.25;
+ color:var(--c-texto);overflow-wrap:anywhere;}
+.pl .et .pq i{margin-top:0.2mm;}
+.pl .gt{position:relative;display:flex;justify-content:center;align-items:stretch;}
+.pl .gt::before{content:"";position:absolute;left:0;right:0.5mm;top:50%;border-top:0.35mm solid var(--f-linha);}
+.pl .gt::after{content:"";position:absolute;right:0;top:50%;margin-top:-0.9mm;border-left:1.5mm solid var(--f-linha);border-top:0.9mm solid transparent;border-bottom:0.9mm solid transparent;}
+.pl .gt i{position:relative;z-index:1;width:1.2mm;height:auto;}
+@media screen and (max-width:700px){
+ .pl{height:auto!important;}
+ .pl .corpo{gap:4mm;}
+ .pl .fio{display:flex!important;flex-direction:column;gap:0;}
+ .pl .gt{height:7mm;} .pl .gt::before{left:50%;right:auto;top:0;bottom:0.9mm;border-top:0;border-left:0.35mm solid var(--f-linha);}
+ .pl .gt::after{left:50%;right:auto;top:auto;bottom:0;margin:0 0 0 -0.9mm;border-left:0.9mm solid transparent;border-right:0.9mm solid transparent;border-top:1.5mm solid var(--f-linha);border-bottom:0;}
+ .pl .gt i{width:7mm;height:1.2mm;}
+}
+</style></head><body><main class="folha f-a5"><h1>Exemplo: o pedido só avança quando o portão da etapa deixa.</h1><div class="pl" style="height:86mm"><div class="tt"><h2>Entrada à entrega</h2><div class="leg"><span class="lead">Portão:</span><span class="lg"><i class="gb"></i>barra (3)</span><span class="lg"><i class="gc"></i>só comenta (1)</span></div></div><div class="corpo"><div class="tr"><div class="tn">Todo pedido<span>Entra: Pedido aberto · Sai: Entregue</span></div><div class="fio" style="grid-template-columns:3.5mm minmax(0,1fr) 5mm minmax(0,1fr) 5mm minmax(0,1fr) 5mm minmax(0,1fr) 3.5mm"><div class="gt"></div><div class="et"><span class="n">1</span><h3>Cadastro</h3><p>dados do pedido</p><div class="pq"><i class="gb"></i><span>barra se faltar campo</span></div></div><div class="gt"><i class="gb"></i></div><div class="et"><span class="n">2</span><h3>Triagem</h3><p>tipo e urgência</p><div class="pq"><i class="gc"></i><span>comenta se a urgência divergir</span></div></div><div class="gt"><i class="gc"></i></div><div class="et"><span class="n">3</span><h3>Execução</h3><p>a equipe cumpre o plano</p><div class="pq"><i class="gb"></i><span>barra se o teste falhar</span></div></div><div class="gt"><i class="gb"></i></div><div class="et"><span class="n">4</span><h3>Entrega</h3><p>publica o resultado</p></div><div class="gt"></div></div></div><div class="tr"><div class="tn">Pedido de risco<span>Entra: Risco alto · Sai: Entregue</span></div><div class="fio" style="grid-template-columns:3.5mm minmax(0,1fr) 5mm minmax(0,1fr) 5mm minmax(0,1fr) 5mm minmax(0,1fr) 3.5mm"><div class="gt"></div><div class="et"><span class="n">1</span><h3>Análise</h3><p>avalia o impacto</p><div class="pq"><i class="gb"></i><span>barra sem parecer</span></div></div><div class="gt"><i class="gb"></i></div><div class="et"><span class="n">2</span><h3>Revisão</h3><p>segunda pessoa confere</p></div><div class="gt"></div><div class="et"><span class="n">3</span><h3>Execução</h3><p>segue o plano revisado</p></div><div class="gt"></div><div class="et"><span class="n">4</span><h3>Entrega</h3><p>publica e avisa</p></div><div class="gt"></div></div></div></div></div><div class="fer"><div class="tt"><h2>O que cada portão confere</h2><div class="leg"><span class="lead">Marcador:</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg>só lê (2)</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg>grava ou age (2)</span></div></div><div class="cols"><div class="col"><section class="ar"><h3>Portões que barram</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Cadastro</b><span>confere os campos obrigatórios do pedido</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Execução</b><span>roda o teste do plano e barra se falhar</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Análise</b><span>pede o parecer antes de seguir</span></div></li></ul></section></div><div class="col"><section class="ar"><h3>Portão que comenta</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Triagem</b><span>anota a divergência de urgência para a equipe</span></div></li></ul></section></div></div></div><div class="rod"><div><b>Fontes:</b> exemplo, sem dado real; em folha nova, as fontes e a data de medição.</div><div class="n">Folha M3</div></div></main></body></html>

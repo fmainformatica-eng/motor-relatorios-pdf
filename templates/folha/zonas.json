@@ -1,0 +1,20 @@
+{
+ "tipo": "folha",
+ "slug": "folha-zonas",
+ "exemplo": true,
+ "subtipo": "zonas",
+ "contexto": "Arquitetura",
+ "titulo_doc": "Modelo de folha técnica em zonas · dezembro de 2026",
+ "ajuste": {
+  "a4": {
+   "corpo": [8.5, 10.5],
+   "zonas_mm": 110
+  },
+  "a5": {
+   "corpo": [8.5, 8.5],
+   "manchete": 18.6,
+   "zonas_mm": 90
+  }
+ },
+ "nota": "subtipo zonas (T4): zonas_mm = altura do desenho; 2 a 4 zonas na raiz (peso = largura relativa), ate 4 subzonas por zona, ate 6 itens por zona; fora:true desenha a zona tracejada; conteudo so em .json"
+}

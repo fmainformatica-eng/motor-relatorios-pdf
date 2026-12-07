@@ -1,0 +1,20 @@
+{
+ "tipo": "folha",
+ "slug": "folha-camadas",
+ "exemplo": true,
+ "subtipo": "camadas",
+ "contexto": "Arquitetura",
+ "titulo_doc": "Modelo de folha técnica em camadas · dezembro de 2026",
+ "ajuste": {
+  "a4": {
+   "corpo": [8.5, 10.5],
+   "camadas_mm": 134
+  },
+  "a5": {
+   "corpo": [8.5, 8.5],
+   "manchete": 18.6,
+   "camadas_mm": 84
+  }
+ },
+ "nota": "subtipo camadas (T5): camadas_mm = altura do desenho; decisao_pct = largura da coluna da decisao (padrao 40 A4, 42 A5); 2 a 6 camadas, de cima (quem usa) para baixo (quem sustenta); conteudo so em .json"
+}

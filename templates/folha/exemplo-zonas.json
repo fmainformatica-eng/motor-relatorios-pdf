@@ -1,0 +1,38 @@
+{
+ "_aviso": "EXEMPLO, sem dado real: zonas, itens e textos sao inventados para mostrar o molde. Em folha nova, cada item vem de codigo ou documento, com fonte e data.",
+ "secao": "Arquitetura",
+ "topo": "Modelo de folha técnica em zonas · dezembro de 2026",
+ "folha": "M4",
+ "manchete": "Exemplo: cada coisa mora em uma zona, e a borda diz de quem ela é.",
+ "zonas": {
+  "titulo": "Onde mora cada peça",
+  "legenda_titulo": "Borda:",
+  "legenda": [["dentro", "nossa (2)"], ["fora", "de fora (1)"]],
+  "zonas": [
+   {"nome": "Servidor da empresa", "nota": "rede interna", "peso": 2, "dentro": [
+     {"nome": "Aplicação", "itens": [
+       {"t": "Portal", "d": "recebe o pedido"},
+       {"t": "Serviço de regras", "d": "decide o fluxo"}]},
+     {"nome": "Dados", "itens": [
+       {"t": "Banco de pedidos", "d": "guarda o histórico"},
+       {"t": "Fila de tarefas", "d": "ordena o trabalho"}]}]},
+   {"nome": "Nuvem do parceiro", "nota": "rede externa", "fora": true, "peso": 1, "itens": [
+     {"t": "Envio de e-mail", "d": "avisa o cliente"},
+     {"t": "Pagamento", "d": "confirma a cobrança"}]}
+  ]
+ },
+ "catalogo": {
+  "titulo": "O que mora em cada zona",
+  "legenda_titulo": "Marcador:",
+  "legenda": [["lê", "só lê (2)"], ["grava", "grava ou age (2)"]],
+  "areas": [
+   {"nome": "Servidor da empresa", "itens": [
+    ["Portal", "recebe e valida o pedido", "grava"],
+    ["Banco de pedidos", "guarda o histórico de cada pedido", "grava"]]},
+   {"nome": "Nuvem do parceiro", "itens": [
+    ["Envio de e-mail", "só recebe o texto pronto", "lê"],
+    ["Pagamento", "devolve a confirmação da cobrança", "lê"]]}
+  ]
+ },
+ "fontes": "Fontes: exemplo, sem dado real; em folha nova, as fontes e a data de medição."
+}

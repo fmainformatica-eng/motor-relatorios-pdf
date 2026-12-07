@@ -1,0 +1,330 @@
+{
+ "contexto": "AMOSTRA · Para a diretoria · 06/12/2026",
+ "titulo_doc": "Estudo: sistema de frete e ERP",
+ "blocos": [
+  {
+   "tipo": "pergunta",
+   "texto": "O que a API entrega ao fluxo do pedido?"
+  },
+  {
+   "tipo": "manchete",
+   "texto": "Metade dos dados da API cabe inteira no fluxo do pedido"
+  },
+  {
+   "tipo": "lead",
+   "texto": "Este estudo mede o que a API de um sistema de frete fictício entrega ao fluxo do pedido da Eleva. O teste de bancada rodou em 06/12/2026, sem mexer no fluxo em uso."
+  },
+  {
+   "tipo": "secao",
+   "numero": "1",
+   "titulo": "O que chega ao pedido",
+   "corpo": [
+    {
+     "tipo": "grafico",
+     "nome": "cadeia_fios",
+     "dados": {
+      "cabecalhos": [
+       "Dado",
+       "Onde chega",
+       "Cabe no fluxo?"
+      ],
+      "destaque": 2,
+      "linhas": [
+       [
+        {
+         "titulo": "Prazo e preço por CEP",
+         "detalhe": "os dois em uma chamada, 1,2 s em 3 CEPs"
+        },
+        {
+         "titulo": "Tela do pedido",
+         "detalhe": "passo da entrega"
+        },
+        {
+         "titulo": "Cabe inteiro",
+         "detalhe": "troca a consulta manual"
+        }
+       ],
+       [
+        {
+         "titulo": "Etiqueta em PDF",
+         "detalhe": "10 × 15 cm"
+        },
+        {
+         "titulo": "Fila de impressão",
+         "detalhe": "imprime em térmica com driver"
+        },
+        {
+         "titulo": "Cabe inteiro",
+         "detalhe": "o campo de volume já existe"
+        }
+       ],
+       [
+        {
+         "titulo": "Rastreio por aviso",
+         "detalhe": "webhook, atraso de até 15 min"
+        },
+        {
+         "titulo": "Linha do tempo do pedido",
+         "detalhe": "evento a cada passo"
+        },
+        {
+         "titulo": "Cabe em parte",
+         "detalhe": "pede a fila de avisos"
+        }
+       ],
+       [
+        {
+         "titulo": "Faixa de peso e volume",
+         "detalhe": "tabela do anexo do contrato"
+        },
+        {
+         "titulo": "Cálculo do frete",
+         "detalhe": "dentro do pedido"
+        },
+        {
+         "titulo": "Cabe inteiro",
+         "detalhe": "usa a tabela do pedido"
+        }
+       ],
+       [
+        {
+         "titulo": "Cancelamento de etiqueta",
+         "detalhe": "antes da coleta"
+        },
+        {
+         "titulo": "Passo da expedição",
+         "detalhe": "emite de novo"
+        },
+        {
+         "titulo": "Cabe em parte",
+         "detalhe": "depois da coleta vai por contato"
+        }
+       ],
+       [
+        {
+         "titulo": "Seguro de carga",
+         "detalhe": "até R$ 5.000"
+        },
+        {
+         "titulo": "Passo do pagamento",
+         "detalhe": "valor do pedido"
+        },
+        {
+         "titulo": "Não cabe",
+         "detalhe": "acima disso, cotação manual"
+        }
+       ]
+      ]
+     },
+     "legenda": "Seis dados da API: quatro testados em bancada, das 09h às 10h de 06/12/2026, três chamadas cada com o tempo médio; dois lidos só na documentação e no contrato.^3^"
+    },
+    {
+     "tipo": "texto",
+     "texto": "Dos 6 dados, 3 cabem inteiros no fluxo do pedido, 2 cabem em parte e 1 fica por cotação manual.^1^"
+    }
+   ]
+  },
+  {
+   "tipo": "secao",
+   "numero": "2",
+   "titulo": "Quem mais recebe o que a API entrega",
+   "corpo": [
+    {
+     "tipo": "texto",
+     "texto": "Fora do pedido, o envio e o apoio recebem 2 dos 6 dados por inteiro cada. Nenhum dado chega inteiro ao fiscal nem ao caixa, que usam os valores de frete só em parte."
+    },
+    {
+     "tipo": "grafico",
+     "nome": "matriz_pontos",
+     "dados": {
+      "colunas": [
+       "Pedido",
+       "Envio",
+       "Apoio",
+       "Fiscal",
+       "Caixa"
+      ],
+      "legenda": [
+       "cabe inteiro",
+       "cabe em parte",
+       "não cabe"
+      ],
+      "total_rotulo": "dados inteiros",
+      "grupos": [
+       {
+        "titulo": "Testados em bancada",
+        "linhas": [
+         {
+          "rotulo": "Prazo e preço por CEP",
+          "estados": [
+           "inteira",
+           "inteira",
+           "inteira",
+           "parte",
+           "parte"
+          ]
+         },
+         {
+          "rotulo": "Etiqueta em PDF",
+          "estados": [
+           "inteira",
+           "inteira",
+           "parte",
+           "nao",
+           "parte"
+          ]
+         },
+         {
+          "rotulo": "Rastreio por aviso",
+          "estados": [
+           "parte",
+           "parte",
+           "inteira",
+           "nao",
+           "nao"
+          ]
+         },
+         {
+          "rotulo": "Faixa de peso e volume",
+          "estados": [
+           "inteira",
+           "parte",
+           "nao",
+           "parte",
+           "parte"
+          ]
+         }
+        ]
+       },
+       {
+        "titulo": "Lidos na documentação",
+        "linhas": [
+         {
+          "rotulo": "Cancelamento de etiqueta",
+          "estados": [
+           "parte",
+           "parte",
+           "parte",
+           "nao",
+           "nao"
+          ]
+         },
+         {
+          "rotulo": "Seguro de carga",
+          "estados": [
+           "nao",
+           "nao",
+           "nao",
+           "parte",
+           "parte"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "secao",
+   "numero": "3",
+   "titulo": "Quanto cabe, no total",
+   "corpo": [
+    {
+     "tipo": "grafico",
+     "nome": "rosca",
+     "dados": {
+      "itens": [
+       {
+        "rotulo": "Cabem inteiros no fluxo do pedido",
+        "valor": 3,
+        "destaque": true
+       },
+       {
+        "rotulo": "Cabem em parte",
+        "valor": 2
+       },
+       {
+        "rotulo": "Não cabem, ficam por cotação manual",
+        "valor": 1
+       }
+      ],
+      "centro": "de 6"
+     }
+    }
+   ]
+  },
+  {
+   "tipo": "secao",
+   "numero": "4",
+   "titulo": "Perguntas do leitor",
+   "corpo": [
+    {
+     "tipo": "tabela_leve",
+     "linhas": [
+      [
+       "A API devolve prazo e preço por CEP?",
+       "Sim, os dois em uma chamada. Teste fictício de 3 CEPs em 1,2 s.^2^"
+      ],
+      [
+       "Dá para gerar etiqueta pela API?",
+       "Sim, em PDF de 10 × 15 cm. Imprime em térmica com driver.^4^"
+      ],
+      [
+       "O rastreio chega sozinho?",
+       "Chega por aviso (webhook), com atraso de até 15 min.^1^"
+      ],
+      [
+       "Dá para cancelar a etiqueta?",
+       "Antes da coleta, sim; depois, por contato com a transportadora.^3^"
+      ],
+      [
+       "E o seguro de carga?",
+       "Vale até R$ 5.000; acima disso, a cotação é manual.^3^"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "secao",
+   "numero": "5",
+   "titulo": "Próximos testes",
+   "corpo": [
+    {
+     "tipo": "passos",
+     "itens": [
+      {
+       "acao": "09/12/2026, equipe de ERP",
+       "texto": "Limite de chamadas por minuto, com 200 pedidos."
+      },
+      {
+       "acao": "11/12/2026, fornecedor",
+       "texto": "Custo por etiqueta cancelada, pela tabela de preço vigente.^5^"
+      },
+      {
+       "acao": "16/12/2026, equipe de ERP e fornecedor",
+       "texto": "Tempo de resposta no horário de pico, em 3 dias úteis."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "tipo": "fecho",
+   "texto": "Metade dos dados chega inteira ao pedido, e três testes fecham o resto antes de qualquer contrato."
+  },
+  {
+   "tipo": "fontes",
+   "itens": [
+    "Documentação pública da API fictícia, v2, lida em 06/12/2026.",
+    "Teste de bancada fictício, 06/12/2026, 10h00.",
+    "Contrato fictício, cláusula 4.",
+    "Documentação do ambiente de testes fictício, v2, 06/12/2026.",
+    "Tabela de preços e faixas de peso fictícia, anexo do contrato."
+   ],
+   "validade": "Fontes conferidas em 06/12/2026. AMOSTRA com dados fictícios, só para avaliar a forma do template."
+  }
+ ]
+}

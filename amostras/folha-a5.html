@@ -1,0 +1,67 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Uma ideia por folha: o centro, seus cartões ligados e o catálogo embaixo.</title><style>
+@font-face{font-family:'Open Sans';font-weight:400;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Regular.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:600;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-SemiBold.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:700;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Bold.ttf') format('truetype');}
+@page :right{size:148mm 210mm;margin:10mm 10mm 18mm 17mm;}
+@page :left{size:148mm 210mm;margin:10mm 17mm 18mm 10mm;}
+:root{--c-titulo:#153d63;--c-texto:#000000;--c-texto-pequeno:#4d4d4d;--c-destaque:#156082;--c-fundo:#f2f2f2;--c-fundo-cartao:#e8eef3;--c-fio:#d9d9d9;--c-sobre-escuro-texto:#dfe6f1;--c-sobre-escuro-rotulo:#9fcde0;--c-branco:#ffffff;--pt-manchete:18.6pt;--ent-manchete:1.18;--pt-corpo:8.5pt;--ent-corpo:1.5;--pt-cartao-titulo:9pt;--ent-cartao-titulo:1.28;--pt-fecho:11.4pt;--ent-fecho:1.34;--pt-numero-grande:27pt;--ent-numero-grande:1;--pt-legenda:8.3pt;--ent-legenda:1.32;--pt-rotulo-desenho:8.4pt;--pt-cabecalho:7.5pt;--pt-rodape-fonte:7.7pt;--ent-rodape-fonte:1.38;--pt-folio:8.6pt;--pt-sumario-titulo:26pt;--pt-sumario-capitulo:11pt;--pt-sumario-linha:8.5pt;--pt-abertura-rotulo:11pt;--pt-abertura-numero:110pt;--pt-abertura-titulo:30pt;--pt-abertura-linha-numero:17pt;--pt-abertura-linha-titulo:11.5pt;--mm-cabecalho-para-manchete:9.5mm;--mm-figura-acima:7mm;--mm-paragrafo-abaixo:2.6mm;--mm-fecho-acima:7mm;--mm-rodape-acima:10mm;--mm-vao-entre-blocos:4mm;--mm-vao-entre-folhas:6mm;--pt-filete-fino:0.5pt;--pt-filete-titulo:1.1pt;}
+*{box-sizing:border-box;}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;font-family:'Open Sans';font-weight:400;font-style:normal;font-size:var(--pt-corpo);line-height:var(--ent-corpo);color:var(--c-texto-pequeno);font-variant-numeric:lining-nums;font-kerning:normal;font-synthesis:none;orphans:2;widows:2;}h1{margin:0 0 var(--mm-vao-entre-blocos);font-size:var(--pt-manchete);line-height:var(--ent-manchete);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}h2{margin:var(--mm-vao-entre-blocos) 0 var(--mm-paragrafo-abaixo);font-size:var(--pt-fecho);line-height:var(--ent-fecho);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}p{margin:0 0 var(--mm-paragrafo-abaixo);orphans:2;widows:2;}small,figcaption{font-size:var(--pt-legenda);line-height:var(--ent-legenda);color:var(--c-texto-pequeno);}sup{font-size:7.5pt;line-height:0;vertical-align:baseline;position:relative;top:-0.45em;}table{border-collapse:collapse;width:100%;}th,td{font-size:var(--pt-corpo);line-height:var(--ent-corpo);text-align:left;vertical-align:top;}tr{break-inside:avoid;}
+:root{--area-h:182mm;}
+
+:root{--f-borda:var(--c-fio);--f-linha:var(--c-texto-pequeno);--G:3mm;--CW:33%;}
+.folha{display:flex;flex-direction:column;justify-content:space-between;height:calc(var(--area-h) - 0.6mm);}
+.folha h1{margin:var(--mm-cabecalho-para-manchete) 0 0;font-size:var(--pt-manchete);}
+.tt{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:var(--pt-filete-titulo) solid var(--c-titulo);padding-bottom:1.6mm;}
+.tt h2{margin:0;font-size:var(--pt-fecho);line-height:1.2;}
+.tt .leg{display:flex;flex-wrap:wrap;gap:1mm 4.5mm;font-size:var(--pt-legenda);line-height:1.2;color:var(--c-texto-pequeno);}
+.tt .leg .lead{font-weight:600;color:var(--c-texto);}
+.lg{display:inline-flex;align-items:center;gap:1.3mm;white-space:nowrap;}
+.mk{width:2.8mm;height:2.8mm;flex:none;}
+.fer{margin-top:var(--mm-vao-entre-blocos);}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);column-gap:6mm;margin-top:3mm;}
+.ar{margin-bottom:2mm;}
+.ar h3{margin:0 0 1.4mm;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-destaque);padding-bottom:1mm;border-bottom:0.5pt solid var(--f-borda);}
+.ar ul{list-style:none;margin:0;padding:0;}
+.ar li{display:flex;gap:1.6mm;align-items:flex-start;margin:0 0 1.6mm;}
+.ar li .mk{margin-top:0.5mm;}
+.ar li b{display:block;font-size:var(--pt-corpo);line-height:1.2;font-weight:700;color:var(--c-texto);}
+.ar li span{display:block;font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);}
+.rod{border-top:var(--pt-filete-fino) solid var(--c-fio);padding-top:2mm;margin-top:var(--mm-vao-entre-blocos);display:flex;justify-content:space-between;gap:8mm;
+ font-size:var(--pt-rodape-fonte);line-height:1.38;color:var(--c-texto-pequeno);}
+.rod b{color:var(--c-texto);font-weight:600;} .rod .n{white-space:nowrap;font-weight:700;color:var(--c-titulo);}
+@media screen and (max-width:700px){
+ body{padding:5mm;}
+ .folha{height:auto;}
+ .cols{grid-template-columns:1fr;}
+ .tt{flex-wrap:wrap;} .rod{flex-wrap:wrap;gap:2mm;}
+}
+
+.hub{position:relative;flex:0 0 auto;margin-top:var(--mm-vao-entre-blocos);}
+.hub .lin{position:absolute;left:0;top:0;width:100%;height:100%;}
+.hub .lin line{stroke:var(--f-linha);stroke-width:1px;}
+.cp{position:absolute;background:var(--c-fundo-cartao);border:0.6pt solid var(--f-borda);border-top:1.4pt solid var(--c-titulo);
+ border-radius:0.9mm;padding:2mm 3mm;display:flex;flex-direction:column;justify-content:center;color:var(--c-texto);}
+.cp h2{margin:0;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-titulo);}
+.cp .nl{display:flex;align-items:center;gap:2.2mm;margin-top:0.8mm;}
+.cp .num{font-size:var(--pt-numero-grande);line-height:1;font-weight:700;color:var(--c-destaque);letter-spacing:-0.02em;white-space:nowrap;}
+.cp .leg{font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);}
+.cp p{margin:1mm 0 0;font-size:var(--pt-corpo);line-height:1.3;color:var(--c-texto);}
+.foto{position:absolute;border-radius:50%;overflow:hidden;border:1.4mm solid var(--c-titulo);background:#fff;}
+.foto img{width:100%;height:100%;object-fit:cover;display:block;}
+.nome{position:absolute;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;}
+.nome b{display:block;font-size:14pt;line-height:1.1;color:var(--c-titulo);}
+.nome span{display:block;font-size:var(--pt-cartao-titulo);font-weight:600;line-height:1.3;color:var(--c-destaque);margin-top:0.8mm;}
+
+.f-a5 .cp{display:grid;grid-template-columns:auto 1fr;column-gap:2.2mm;align-content:center;padding:1.6mm 2.6mm;}
+.f-a5 .cp .nl{display:contents;}
+.f-a5 .cp h2{grid-column:2;grid-row:1;align-self:end;}
+.f-a5 .cp .num{grid-column:1;grid-row:1/3;align-self:center;}
+.f-a5 .cp .leg{grid-column:2;grid-row:2;align-self:start;}
+.f-a5 .cp p{grid-column:1/3;margin-top:1.2mm;line-height:1.25;}
+@media screen and (max-width:700px){
+ .hub{height:auto!important;min-height:0;display:flex;flex-direction:column;gap:3mm;}
+ .hub .lin{display:none;}
+ .cp,.nome{position:static!important;width:auto!important;height:auto!important;}
+ .foto{position:static!important;order:-1;width:22mm!important;height:22mm!important;margin:0 auto;}
+ .nome{order:-1;}
+}</style></head><body><main class="folha f-a5"><h1>Uma ideia por folha: o centro, seus cartões ligados e o catálogo embaixo.</h1><div class="hub" style="height:83mm;--R:10.5mm"><svg class="lin" width="100%" height="100%" aria-hidden="true"><line x1="33%" y1="15.25%" x2="50%" y2="31%"/><line x1="33%" y1="49.5%" x2="50%" y2="31%"/><line x1="33%" y1="71%" x2="50%" y2="31%"/><line x1="67%" y1="15.25%" x2="50%" y2="31%"/><line x1="67%" y1="49.5%" x2="50%" y2="31%"/><line x1="67%" y1="71%" x2="50%" y2="31%"/><line x1="50%" y1="68.5%" x2="50%" y2="31%"/></svg><div class="nome" style="left:calc(33% + 2mm);width:calc(34% - 4mm);top:calc(31.0% - var(--R) - 13mm);height:11.5mm"><b>Esteira</b><span>do código ao ambiente</span></div><div class="foto" style="left:calc(50% - var(--R));top:calc(31.0% - var(--R));width:calc(2*var(--R));height:calc(2*var(--R))"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><circle cx="12" cy="12" r="6" fill="none" stroke="#153d63" stroke-width="1.6"/><path d="M8.8 12.2 L11 14.4 L15.4 9.8" fill="none" stroke="#156082" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="cp" style="left:0%;top:0%;width:33%;height:30.5%"><h2>Entrada</h2><div class="nl"><div class="num">10</div><div class="leg">itens</div></div><p>Cada cartão traz um número grande, a legenda e uma frase que explica o número.</p></div><div class="cp" style="left:0%;top:34.25%;width:33%;height:30.5%"><h2>Validação</h2><div class="nl"><div class="num">20</div><div class="leg">itens</div></div><p>O nome técnico vem com a função na primeira vez, para quem não conhece a peça.</p></div><div class="cp" style="left:0%;top:68.5%;width:33%;height:30.5%"><h2>Revisão</h2><div class="nl"><div class="num">30</div><div class="leg">itens</div></div><p>Uma frase curta diz o que a peça faz pela pessoa e que problema ela resolve.</p></div><div class="cp" style="left:67%;top:0%;width:33%;height:30.5%"><h2>Integração</h2><div class="nl"><div class="num">40</div><div class="leg">itens</div></div><p>A linha sai da borda do cartão e termina no círculo do centro da folha.</p></div><div class="cp" style="left:67%;top:34.25%;width:33%;height:30.5%"><h2>Publicação</h2><div class="nl"><div class="num">50</div><div class="leg">itens</div></div><p>O número sempre tem fonte e data no CONTEUDO, medido ou lido em código.</p></div><div class="cp" style="left:67%;top:68.5%;width:33%;height:30.5%"><h2>Observação</h2><div class="nl"><div class="num">60</div><div class="leg">itens</div></div><p>A frase vende o que a peça entrega e cabe inteira dentro do cartão.</p></div><div class="cp" style="left:35%;top:68.5%;width:30%;height:30.5%"><h2>Resultado</h2><div class="nl"><div class="num">70</div><div class="leg">itens</div></div><p>O cartão de baixo fecha o desenho e mostra para onde tudo converge.</p></div></div><div class="fer"><div class="tt"><h2>6 itens</h2><div class="leg"><span class="lead">Marcador:</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg>só lê (3)</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg>grava ou age (3)</span></div></div><div class="cols"><div class="col"><section class="ar"><h3>Primeira área</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Item um</b><span>o que o item um faz</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Item dois</b><span>o que o item dois faz</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Item três</b><span>o que o item três faz</span></div></li></ul></section></div><div class="col"><section class="ar"><h3>Segunda área</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Item quatro</b><span>o que o item quatro faz</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Item cinco</b><span>o que o item cinco faz</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Item seis</b><span>o que o item seis faz</span></div></li></ul></section></div></div></div><div class="rod"><div><b>Fontes:</b> exemplo, sem dado real; em folha nova, as fontes e a data de medição.</div><div class="n">Folha M1</div></div></main></body></html>

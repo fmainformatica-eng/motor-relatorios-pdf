@@ -1,0 +1,71 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Exemplo: cada camada se apoia na de baixo e guarda uma decisão.</title><style>
+@font-face{font-family:'Open Sans';font-weight:400;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Regular.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:600;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-SemiBold.ttf') format('truetype');}
+@font-face{font-family:'Open Sans';font-weight:700;font-style:normal;src:url('file:///C:/Eleva/padroes/pdf-lumina/nucleo/fontes/OpenSans-Bold.ttf') format('truetype');}
+@page :right{size:148mm 210mm;margin:10mm 10mm 18mm 17mm;}
+@page :left{size:148mm 210mm;margin:10mm 17mm 18mm 10mm;}
+:root{--c-titulo:#153d63;--c-texto:#000000;--c-texto-pequeno:#4d4d4d;--c-destaque:#156082;--c-fundo:#f2f2f2;--c-fundo-cartao:#e8eef3;--c-fio:#d9d9d9;--c-sobre-escuro-texto:#dfe6f1;--c-sobre-escuro-rotulo:#9fcde0;--c-branco:#ffffff;--pt-manchete:18.6pt;--ent-manchete:1.18;--pt-corpo:8.5pt;--ent-corpo:1.5;--pt-cartao-titulo:9pt;--ent-cartao-titulo:1.28;--pt-fecho:11.4pt;--ent-fecho:1.34;--pt-numero-grande:27pt;--ent-numero-grande:1;--pt-legenda:8.3pt;--ent-legenda:1.32;--pt-rotulo-desenho:8.4pt;--pt-cabecalho:7.5pt;--pt-rodape-fonte:7.7pt;--ent-rodape-fonte:1.38;--pt-folio:8.6pt;--pt-sumario-titulo:26pt;--pt-sumario-capitulo:11pt;--pt-sumario-linha:8.5pt;--pt-abertura-rotulo:11pt;--pt-abertura-numero:110pt;--pt-abertura-titulo:30pt;--pt-abertura-linha-numero:17pt;--pt-abertura-linha-titulo:11.5pt;--mm-cabecalho-para-manchete:9.5mm;--mm-figura-acima:7mm;--mm-paragrafo-abaixo:2.6mm;--mm-fecho-acima:7mm;--mm-rodape-acima:10mm;--mm-vao-entre-blocos:4mm;--mm-vao-entre-folhas:6mm;--pt-filete-fino:0.5pt;--pt-filete-titulo:1.1pt;}
+*{box-sizing:border-box;}html{-webkit-print-color-adjust:exact;print-color-adjust:exact;}body{margin:0;font-family:'Open Sans';font-weight:400;font-style:normal;font-size:var(--pt-corpo);line-height:var(--ent-corpo);color:var(--c-texto-pequeno);font-variant-numeric:lining-nums;font-kerning:normal;font-synthesis:none;orphans:2;widows:2;}h1{margin:0 0 var(--mm-vao-entre-blocos);font-size:var(--pt-manchete);line-height:var(--ent-manchete);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}h2{margin:var(--mm-vao-entre-blocos) 0 var(--mm-paragrafo-abaixo);font-size:var(--pt-fecho);line-height:var(--ent-fecho);font-weight:700;color:var(--c-titulo);text-wrap:balance;break-after:avoid;}p{margin:0 0 var(--mm-paragrafo-abaixo);orphans:2;widows:2;}small,figcaption{font-size:var(--pt-legenda);line-height:var(--ent-legenda);color:var(--c-texto-pequeno);}sup{font-size:7.5pt;line-height:0;vertical-align:baseline;position:relative;top:-0.45em;}table{border-collapse:collapse;width:100%;}th,td{font-size:var(--pt-corpo);line-height:var(--ent-corpo);text-align:left;vertical-align:top;}tr{break-inside:avoid;}
+:root{--area-h:182mm;}
+
+:root{--f-borda:var(--c-fio);--f-linha:var(--c-texto-pequeno);--G:3mm;--CW:33%;}
+.folha{display:flex;flex-direction:column;justify-content:space-between;height:calc(var(--area-h) - 0.6mm);}
+.folha h1{margin:var(--mm-cabecalho-para-manchete) 0 0;font-size:var(--pt-manchete);}
+.tt{display:flex;justify-content:space-between;align-items:baseline;gap:4mm;border-bottom:var(--pt-filete-titulo) solid var(--c-titulo);padding-bottom:1.6mm;}
+.tt h2{margin:0;font-size:var(--pt-fecho);line-height:1.2;}
+.tt .leg{display:flex;flex-wrap:wrap;gap:1mm 4.5mm;font-size:var(--pt-legenda);line-height:1.2;color:var(--c-texto-pequeno);}
+.tt .leg .lead{font-weight:600;color:var(--c-texto);}
+.lg{display:inline-flex;align-items:center;gap:1.3mm;white-space:nowrap;}
+.mk{width:2.8mm;height:2.8mm;flex:none;}
+.fer{margin-top:var(--mm-vao-entre-blocos);}
+.cols{display:grid;grid-template-columns:repeat(2,1fr);column-gap:6mm;margin-top:3mm;}
+.ar{margin-bottom:2mm;}
+.ar h3{margin:0 0 1.4mm;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-destaque);padding-bottom:1mm;border-bottom:0.5pt solid var(--f-borda);}
+.ar ul{list-style:none;margin:0;padding:0;}
+.ar li{display:flex;gap:1.6mm;align-items:flex-start;margin:0 0 1.6mm;}
+.ar li .mk{margin-top:0.5mm;}
+.ar li b{display:block;font-size:var(--pt-corpo);line-height:1.2;font-weight:700;color:var(--c-texto);}
+.ar li span{display:block;font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);}
+.rod{border-top:var(--pt-filete-fino) solid var(--c-fio);padding-top:2mm;margin-top:var(--mm-vao-entre-blocos);display:flex;justify-content:space-between;gap:8mm;
+ font-size:var(--pt-rodape-fonte);line-height:1.38;color:var(--c-texto-pequeno);}
+.rod b{color:var(--c-texto);font-weight:600;} .rod .n{white-space:nowrap;font-weight:700;color:var(--c-titulo);}
+@media screen and (max-width:700px){
+ body{padding:5mm;}
+ .folha{height:auto;}
+ .cols{grid-template-columns:1fr;}
+ .tt{flex-wrap:wrap;} .rod{flex-wrap:wrap;gap:2mm;}
+}
+
+.cmw{flex:0 0 auto;margin-top:var(--mm-vao-entre-blocos);}
+.cm{display:flex;flex-direction:column;margin-top:2.5mm;}
+.cm .cmh,.cm .cml,.cm .cma{display:grid;grid-template-columns:calc(100% - var(--dec)) var(--dec);}
+.cm .cmh{flex:0 0 auto;height:6mm;align-items:flex-end;padding-bottom:1.2mm;font-size:var(--pt-cabecalho);line-height:1.15;font-weight:700;
+ letter-spacing:0.06em;text-transform:uppercase;color:var(--c-titulo);}
+.cm .cmh span:last-child{padding-left:5mm;}
+.cm .cml{flex:1 1 0;min-height:0;}
+.cm .cmc{box-sizing:border-box;background:var(--c-fundo-cartao);border-left:1.4mm solid var(--c-titulo);padding:1.6mm 3mm;
+ display:flex;flex-direction:column;justify-content:center;}
+.cm .cmc h3{margin:0;font-size:var(--pt-cartao-titulo);line-height:1.2;font-weight:700;color:var(--c-titulo);}
+.cm .cmc p{margin:0.6mm 0 0;font-size:var(--pt-corpo);line-height:1.3;color:var(--c-texto);}
+.cm .cmc ul{list-style:none;margin:1.4mm 0 0;padding:0;display:flex;flex-wrap:wrap;gap:1mm;}
+.cm .cmc li{background:var(--c-branco);border:0.6pt solid var(--f-borda);border-radius:0.9mm;padding:0.3mm 1.6mm;
+ font-size:var(--pt-legenda);line-height:1.25;color:var(--c-texto-pequeno);}
+.cm .cmd{box-sizing:border-box;margin-left:5mm;padding-left:3mm;border-left:0.6pt solid var(--f-linha);display:flex;flex-direction:column;justify-content:center;}
+.cm .cmd b{display:block;font-size:var(--pt-cartao-titulo);line-height:1.25;font-weight:700;color:var(--c-destaque);}
+.cm .cmd span{display:block;margin-top:0.6mm;font-size:var(--pt-legenda);line-height:1.3;color:var(--c-texto-pequeno);}
+.cm .cma{flex:0 0 5mm;}
+.cm .cma svg{grid-column:1;justify-self:center;align-self:center;width:3.4mm;height:4.4mm;}
+.cm .cma path.l{fill:none;stroke:var(--c-titulo);stroke-width:1.2;}
+.cm .cma path.h{fill:var(--c-titulo);}
+@media screen and (max-width:700px){
+ .cm{height:auto!important;}
+ .cm .cmh{display:none;}
+ .cm .cml{display:flex;flex-direction:column;}
+ .cm .cma{display:flex;justify-content:center;}
+ .cm .cmd{margin:1.5mm 0 0;padding-left:2mm;border-left:1.4pt solid var(--c-destaque);}
+}
+
+.f-a5 .cm .cmc{padding:1mm 2.4mm;} .f-a5 .cm .cmc p{margin-top:0.3mm;line-height:1.25;} .f-a5 .cm .cmc ul{margin-top:1mm;}
+.f-a5 .cm .cmd{margin-left:3mm;padding-left:2.4mm;}
+.f-a5 .cm .cma{flex-basis:3.8mm;} .f-a5 .cm .cma svg{height:3.4mm;width:2.8mm;}
+</style></head><body><main class="folha f-a5"><h1>Exemplo: cada camada se apoia na de baixo e guarda uma decisão.</h1><div class="cmw"><div class="tt"><h2>Do uso ao armazenamento</h2><div class="leg"><span class="lead">Seta:</span><span>depende da camada de baixo</span></div></div><div class="cm" style="height:84mm;--dec:42.0%"><div class="cmh"><span>Camada</span><span>Decisão da camada</span></div><div class="cml"><div class="cmc"><h3>Interface</h3><p>telas e painéis que a pessoa usa</p><ul><li>Portal</li><li>Painel</li><li>Aplicativo</li></ul></div><div class="cmd"><b>Uma tela por tarefa</b><span>cada fluxo cabe em um passo visível</span></div></div><div class="cma"><svg viewBox="0 0 10 13" aria-hidden="true"><path class="l" d="M5 0 V8.6"/><path class="h" d="M1.2 7.6 L5 12.6 L8.8 7.6 Z"/></svg></div><div class="cml"><div class="cmc"><h3>Serviços</h3><p>regras do negócio expostas por API</p><ul><li>Pedidos</li><li>Cobrança</li><li>Avisos</li></ul></div><div class="cmd"><b>Regra mora em um só serviço</b><span>a interface chama, nunca recalcula</span></div></div><div class="cma"><svg viewBox="0 0 10 13" aria-hidden="true"><path class="l" d="M5 0 V8.6"/><path class="h" d="M1.2 7.6 L5 12.6 L8.8 7.6 Z"/></svg></div><div class="cml"><div class="cmc"><h3>Dados</h3><p>o que o sistema guarda e consulta</p><ul><li>Banco</li><li>Fila</li><li>Arquivos</li></ul></div><div class="cmd"><b>Um dono por tabela</b><span>só o serviço dono grava</span></div></div><div class="cma"><svg viewBox="0 0 10 13" aria-hidden="true"><path class="l" d="M5 0 V8.6"/><path class="h" d="M1.2 7.6 L5 12.6 L8.8 7.6 Z"/></svg></div><div class="cml"><div class="cmc"><h3>Infraestrutura</h3><p>máquinas, rede e rotinas de cópia</p><ul><li>Contêineres</li><li>Rede</li><li>Backup</li></ul></div><div class="cmd"><b>Tudo recriável por script</b><span>ambiente novo sobe em minutos</span></div></div></div></div><div class="fer"><div class="tt"><h2>Quem mantém cada camada</h2><div class="leg"><span class="lead">Marcador:</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg>só lê</span><span class="lg"><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg>grava ou age</span></div></div><div class="cols"><div class="col"><section class="ar"><h3>Produto</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="3.6" fill="#fff" stroke="#156082" stroke-width="1.3"/></svg><div><b>Interface</b><span>mostra o estado e recebe os pedidos</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Serviços</b><span>aplicam as regras do negócio</span></div></li></ul></section></div><div class="col"><section class="ar"><h3>Plataforma</h3><ul><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Dados</b><span>guardam o histórico dos pedidos</span></div></li><li><svg class="mk" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.2" fill="#153d63"/></svg><div><b>Infraestrutura</b><span>mantém tudo no ar e copiado</span></div></li></ul></section></div></div></div><div class="rod"><div><b>Fontes:</b> exemplo, sem dado real.</div><div class="n">Folha M5</div></div></main></body></html>
